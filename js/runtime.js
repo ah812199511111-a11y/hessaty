@@ -5,7 +5,7 @@ function action(name, fn){ ACTIONS[name] = fn; }
 
 const TABS = [
   { id:'home',       label:'الرئيسية',  icon:'home',   color:'#2B7BB9', path:'/home' },
-  { id:'students',   label:'الطلاب',    icon:'users',  color:'#2E9E5A', path:'/students' },
+  { id:'students',   label:'الطلبة',    icon:'users',  color:'#2E9E5A', path:'/students' },
   { id:'attendance', label:'الحضور',    icon:'check',  color:'#E08A2B', path:'/attendance' },
   { id:'groups',     label:'المجموعات', icon:'grid',   color:'#7C6BD6', path:'/groups' },
   { id:'fees',       label:'الرسوم',    icon:'money',  color:'#B8901F', path:'/fees' },
