@@ -3,7 +3,7 @@ let feeMonth = null;
 let feeGroup = 'all';
 
 SCREENS.fees = {
-  title: 'الرسوم الشهرية',
+  title: 'رسوم الشهر',
   render(){
     if(!feeMonth) feeMonth = thisMonth();
     const mk = feeMonth;
@@ -25,13 +25,13 @@ SCREENS.fees = {
     html += '<div class="grid2">' +
       '<div class="card" style="margin-bottom:0"><div class="muted">سدد</div><b style="color:var(--green);font-size:24px">' + paidN + '</b></div>' +
       '<div class="card" style="margin-bottom:0"><div class="muted">لم يسدد</div><b style="color:var(--red);font-size:24px">' + unpaidN + '</b></div>' +
-      '<div class="card" style="margin-bottom:0"><div class="muted">المتوقع تحصيله</div><b style="font-size:19px">' + money(due) + '</b></div>' +
-      '<div class="card" style="margin-bottom:0"><div class="muted">المحصل</div><b style="color:var(--green);font-size:19px">' + money(paid) + '</b></div>' +
+      '<div class="card" style="margin-bottom:0"><div class="muted">المفروض يتلم</div><b style="font-size:19px">' + money(due) + '</b></div>' +
+      '<div class="card" style="margin-bottom:0"><div class="muted">اللي اتلم</div><b style="color:var(--green);font-size:19px">' + money(paid) + '</b></div>' +
       '</div>';
 
-    if(!rows.length) return html + emptyState('مفيش طلاب في الفلتر ده', 'الطلاب', 'nav.go');
+    if(!rows.length) return html + emptyState('مفيش طلاب في الفلتر ده', 'الطلبة', 'nav.go');
 
-    html += '<div class="sec-title">تفاصيل الطلاب</div>';
+    html += '<div class="sec-title">تفاصيل الطلبة</div>';
     rows.forEach(({ st, r, l }) => {
       html += '<div class="item">' +
         '<div class="item-top">' +
@@ -41,7 +41,7 @@ SCREENS.fees = {
           (r.rem > 0 ? badge('متبقي ' + fmtNum(r.rem), 'red') : (r.due ? badge('مسدد', 'green') : badge('—'))) +
         '</div>' +
         progressBar(r.paid, r.extras, r.due) +
-        '<div class="fee-line"><span>المطلوب <b>' + fmtNum(r.due) + '</b></span><span>المدفوع <b style="color:var(--green)">' + fmtNum(r.paid) + '</b></span><span>المتبقي <b style="color:var(--red)">' + fmtNum(r.rem) + '</b></span></div>' +
+        '<div class="fee-line"><span>المطلوب <b>' + fmtNum(r.due) + '</b></span><span>اللي اتدفع <b style="color:var(--green)">' + fmtNum(r.paid) + '</b></span><span>الفاضل <b style="color:var(--red)">' + fmtNum(r.rem) + '</b></span></div>' +
         (l.arrears > 0 && l.arrears > r.rem ? '<div class="fee-line"><span class="chip red">متأخرات كلها ' + plainMoney(l.arrears) + '</span></div>' : '') +
         '<div class="item-actions">' +
           '<button class="btn btn-sm btn-green" data-action="fees.pay" data-id="' + st.id + '">استلم دفعة</button>' +
@@ -101,7 +101,7 @@ action('fees.extra', el => {
     '<div class="field"><label>النوع</label><select class="select" data-type><option>مذكرة</option><option>رحلة</option><option>أخرى</option></select></div>' +
     '<div class="field"><label>المبلغ (' + cur() + ')</label><input class="input num" type="number" inputmode="decimal" data-amt></div>' +
     '<div class="field"><label>الشهر</label><input class="input" type="month" data-mk value="' + (feeMonth || thisMonth()) + '"></div>' +
-    '<button class="btn btn-block btn-gold" data-save>إضافة</button>',
+    '<button class="btn btn-block btn-gold" data-save>ضيف</button>',
     { onMount(sheet){
       sheet.querySelector('[data-save]').onclick = () => {
         const amt = Number(sheet.querySelector('[data-amt]').value);
@@ -133,7 +133,7 @@ SCREENS.receipt = {
         '<div class="rc-row"><span>التاريخ</span><b>' + fmtDate(p.date) + '</b></div>' +
         (p.note ? '<div class="rc-row"><span>البيان</span><b>' + esc(p.note) + '</b></div>' : '') +
         '<div class="rc-total">' + plainMoney(p.amount) + '</div>' +
-        '<div class="rc-row"><span>المتبقي عليه</span><b style="color:var(--red)">' + plainMoney(l.arrears) + '</b></div>' +
+        '<div class="rc-row"><span>الفاضل عليه</span><b style="color:var(--red)">' + plainMoney(l.arrears) + '</b></div>' +
         '<div class="small-note" style="text-align:center;margin-top:8px">شكرًا لتعاونكم — ' + esc(BRAND.name) + '</div>' +
       '</div>' +
       '<div class="item-actions no-print" style="margin-top:12px">' +
@@ -158,7 +158,7 @@ action('receipt.wa', el => {
     'الطالب: ' + st.name + '\n' +
     'التاريخ: ' + fmtDate(p.date) + '\n' +
     'المبلغ: ' + plainMoney(p.amount) + (p.note ? '\nالبيان: ' + p.note : '') + '\n' +
-    'المتبقي: ' + plainMoney(l.arrears) + '\nشكرًا.';
+    'الفاضل: ' + plainMoney(l.arrears) + '\nشكرًا.';
   const link = waLink(st.guardianPhone, txt);
   if(!link){ toast('مفيش رقم واتساب'); return; }
   openExternal(link);
@@ -170,7 +170,7 @@ SCREENS.receipts = {
   render(){
     const list = S.payments.slice().sort((a,b) => a.date < b.date ? 1 : -1);
     if(!list.length) return emptyState('مفيش دفعات مسجلة لسه', 'الرسوم', 'nav.go');
-    let html = '<div class="card tight"><div class="row"><span class="muted">إجمالي الدفعات</span><b>' + money(list.reduce((a,p) => a + Number(p.amount), 0)) + '</b></div></div>';
+    let html = '<div class="card tight"><div class="row"><span class="muted">كل الدفعات</span><b>' + money(list.reduce((a,p) => a + Number(p.amount), 0)) + '</b></div></div>';
     list.slice(0, 80).forEach(p => {
       const st = getStudent(p.studentId);
       html += '<div class="item tight" data-action="nav.go" data-path="/receipt/' + p.id + '"><div class="row">' +
