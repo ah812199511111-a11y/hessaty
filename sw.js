@@ -1,0 +1,77 @@
+/* ===== Service Worker — أوفلاين كامل ===== */
+const CACHE = 'hessaty-v1';
+const ASSETS = [
+  './',
+  'index.html',
+  'styles.css',
+  'manifest.webmanifest',
+  'js/config.js',
+  'js/store.js',
+  'js/calc.js',
+  'js/ui.js',
+  'js/runtime.js',
+  'js/home.js',
+  'js/students.js',
+  'js/attendance.js',
+  'js/groups.js',
+  'js/fees.js',
+  'js/report.js',
+  'js/calendar.js',
+  'js/more.js',
+  'js/app.js',
+  'fonts/cairo-arabic.woff2',
+  'fonts/cairo-latin.woff2',
+  'fonts/cairo-latin-ext.woff2',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'icons/icon-maskable-512.png',
+  'icons/apple-touch-icon.png',
+  'icons/favicon.png'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE)
+      .then(c => c.addAll(ASSETS).catch(err => console.warn('precache partial', err)))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', event => {
+  const req = event.request;
+  if(req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if(url.origin !== location.origin) return;
+
+  if(req.mode === 'navigate'){
+    event.respondWith(
+      fetch(req).then(res => {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(req, copy));
+        return res;
+      }).catch(() => caches.match('index.html').then(hit => hit || caches.match('./')))
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(req).then(hit => {
+      if(hit) return hit;
+      return fetch(req).then(res => {
+        if(res && res.ok){
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put(req, copy));
+        }
+        return res;
+      });
+    })
+  );
+});
