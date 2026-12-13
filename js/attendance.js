@@ -123,11 +123,11 @@ action('att.mark', el => {
   toast(el.dataset.v === 'present' ? 'تم تسجيل حضور' : 'تم تسجيل غياب');
 });
 action('att.clear', el => { clearAtt(attDate, el.dataset.id); rerender(); });
-action('att.stars', el => {
-  const btn = el.closest('[data-stars]');
+action('att.stars', (el, ds, ev) => {
+  const btn = ev.target.closest('[data-stars]');
   if(!btn) return;
-  const sid = btn.closest('[data-id]').dataset.id;
-  const val = Number(el.dataset.stars);
+  const sid = el.dataset.id;
+  const val = Number(btn.dataset.stars);
   const rec = S.attendance[attDate] && S.attendance[attDate][sid];
   if(!rec){ toast('سجّل الحضور الأول'); return; }
   rec.stars = rec.stars === val ? 0 : val;
