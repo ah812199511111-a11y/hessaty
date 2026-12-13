@@ -1,4 +1,4 @@
-/* ===== التقويم والجدول الأسبوعي ===== */
+/* ===== التقويم وجدول الأسبوع ===== */
 let calMonth = null;
 
 function calMonthKey(){ return calMonth || thisMonth(); }
@@ -31,7 +31,7 @@ SCREENS.calendar = {
     html += '<div class="row" style="margin-top:10px;gap:12px"><span class="small-note">● يوم حصة</span><span class="small-note" style="color:var(--red)">● إجازة</span></div>';
     html += '</div>';
 
-    html += '<div class="sec-title">الجدول الأسبوعي</div>';
+    html += '<div class="sec-title">جدول الأسبوع</div>';
     AR_DAYS.forEach(d => {
       const gs = S.groups.filter(g => !g.archived && (g.days || []).includes(d));
       if(!gs.length) return;
@@ -50,7 +50,7 @@ action('cal.day', el => {
   const hol = isHoliday(dk);
   openSheet('<h3>' + fmtDate(dk) + ' — ' + dayName(dk) + '</h3>' +
     '<div class="list-row" data-do="att">' + ICONS.check + '<span>فتح الحضور</span></div>' +
-    '<div class="list-row" data-do="holiday">' + ICONS.calendar + '<span>' + (hol ? 'إلغاء الإجازة' : 'تحديد إجازة') + '</span></div>' +
+    '<div class="list-row" data-do="holiday">' + ICONS.calendar + '<span>' + (hol ? 'شيل الإجازة' : 'اعمل إجازة') + '</span></div>' +
     '<div class="list-row" data-do="move">' + ICONS.share + '<span>نقل الحصة لتاريخ تاني</span></div>' +
     (isSes ? '<p class="small-note" style="text-align:center">اليوم ده فيه حصة</p>' : '<p class="small-note" style="text-align:center">مفيش حصة في اليوم ده</p>'),
     { onMount(sheet){
