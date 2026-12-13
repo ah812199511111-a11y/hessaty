@@ -117,7 +117,7 @@ function monthStats(mk){
       if(!r || !r.status) return;
       if(r.status === 'present') present++;
       else if(r.status === 'absent') absent++;
-      if(r.stars){ stars += r.stars; rated++; }
+      if(r.stars){ stars += r.stars / 3 * 10; rated++; }
     });
   });
   const ev = S.evaluations[mk] || {};
@@ -196,7 +196,7 @@ function studentRating(st, mk){
   Object.keys(S.attendance).forEach(dk => {
     if(dk.slice(0,7) !== mk) return;
     const r = S.attendance[dk][st.id];
-    if(r && r.stars){ sum += r.stars; n++; }
+    if(r && r.stars){ sum += r.stars / 3 * 10; n++; }
   });
   return n ? { avg: sum/n, n } : { avg: 0, n: 0 };
 }
