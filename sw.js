@@ -1,5 +1,5 @@
 /* ===== Service Worker — أوفلاين كامل ===== */
-const CACHE = 'hessaty-v1';
+const CACHE = 'hessaty-v2';
 const ASSETS = [
   './',
   'index.html',
