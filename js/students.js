@@ -19,8 +19,8 @@ SCREENS.students = {
     html += '<div class="card">' + statsGrid([
       [day.present, 'حاضر اليوم', 'acc'],
       [day.absent, 'غائب اليوم', 'blue'],
-      [paidCount, 'سدد الشهر', 'green'],
-      [unpaidCount, 'لم يسدد', 'red']
+      [paidCount, 'دفع الشهر', 'green'],
+      [unpaidCount, 'لسه ما دفعش', 'red']
     ]) + '</div>';
     html += '<div class="card tight"><select class="select" data-action="students.filter">' +
       '<option value="all">كل المجموعات</option>' +
@@ -196,7 +196,7 @@ function openStudentForm(st){
         };
         if(isNew){
           S.students.push(Object.assign({ id: uid('s'), active: true, archived: false, createdAt: todayKey() }, data));
-          saveState(); closeSheet(); go('/students'); toast('تمت ضيف ' + name);
+          saveState(); closeSheet(); go('/students'); toast('اتضاف ' + name);
         } else {
           Object.assign(st, data); saveState(); closeSheet(); rerender(); toast('اتحفظ');
         }
@@ -238,7 +238,7 @@ action('student.del', el => {
 action('student.archive', el => {
   const st = getStudent(el.dataset.id);
   confirmSheet('أرشفة ' + st.name + '؟', 'هيختفي من القوايم، وسجله القديم بيفضل محفوظ.', 'أرشفة', () => {
-    st.archived = true; saveState(); go('/students'); toast('تمت الأرشفة');
+    st.archived = true; saveState(); go('/students'); toast('اتأرشف');
   });
 });
 action('student.unarchive', el => {
