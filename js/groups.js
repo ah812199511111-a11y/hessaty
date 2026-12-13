@@ -44,7 +44,7 @@ SCREENS.groups = {
         '</div>' +
         '<div class="stats" style="margin:10px 0 0">' +
           statCircle(present, 'حاضر اليوم', 'green') + statCircle(absent, 'غائب اليوم', 'blue') +
-          statCircle(paidN, 'سدد', 'green') + statCircle(unpaidN, 'لم يسدد', 'red') +
+          statCircle(paidN, 'سدد', 'green') + statCircle(unpaidN, 'لسه ما دفعش', 'red') +
         '</div>' +
         '<div class="row" style="margin-top:8px"><span class="muted">اللي اتلم الشهر ده</span><b style="color:var(--green)">' + money(collected) + '</b></div>' +
         '</div>';
