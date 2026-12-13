@@ -120,7 +120,7 @@ action('att.filter', el => { attFilter = attFilter === el.dataset.v ? 'all' : el
 action('att.mark', el => {
   setAtt(attDate, el.dataset.id, el.dataset.v);
   rerender();
-  toast(el.dataset.v === 'present' ? 'تم تسجيل حضور' : 'تم تسجيل غياب');
+  toast(el.dataset.v === 'present' ? 'اتسجل حضور' : 'اتسجل غياب');
 });
 action('att.clear', el => { clearAtt(attDate, el.dataset.id); rerender(); });
 action('att.stars', (el, ds, ev) => {
@@ -138,7 +138,7 @@ action('att.all', () => {
   if(!list.length){ toast('مفيش طلاب'); return; }
   confirmSheet('علّم الكل حاضر؟', 'هيتسجل ' + list.length + ' طالب حاضر في ' + fmtDate(attDate) + '.', 'علّم الكل حاضر', () => {
     list.forEach(st => setAtt(attDate, st.id, 'present'));
-    rerender(); toast('تم تحضير ' + list.length);
+    rerender(); toast('علّمت الكل حاضر ' + list.length);
   });
 });
 action('att.holiday', () => {
