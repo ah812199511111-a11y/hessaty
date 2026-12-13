@@ -21,7 +21,7 @@ SCREENS.setup = {
         '<div class="hr"></div>' +
         '<div class="field"><label>باسوورد التطبيق (٤ أرقام أو نص)</label>' +
           '<input class="input" type="password" data-f="pass" autocomplete="new-password" placeholder="اختياري"></div>' +
-        '<div class="field"><label>تأكيد الباسوورد</label>' +
+        '<div class="field"><label>أكّد الباسوورد</label>' +
           '<input class="input" type="password" data-f="pass2" autocomplete="new-password"></div>' +
         '<button class="btn btn-block btn-gold" data-action="setup.finish">ابدأ</button>' +
       '</div>' +
@@ -95,7 +95,7 @@ action('lock.open', () => {
 });
 
 action('lock.forgot', () => {
-  confirmSheet('نسيت الباسوورد؟', 'مفيش طريقة لاسترجاعه. الحل الوحيد إننا نمسح بيانات التطبيق ونبدأ من الأول — كل الطلاب والدفعات هتتشال.', 'امسح وابدأ من جديد', () => {
+  confirmSheet('نسيت الباسوورد؟', 'مفيش طريقة لاسترجاعه. الحل الوحيد إننا نمسح بيانات التطبيق ونبدأ من الأول — كل الطلبة والدفعات هتتشال.', 'امسح وابدأ من جديد', () => {
     clearData({ freshSetup: true });
     unlocked = false;
     go('/home');
