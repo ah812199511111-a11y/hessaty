@@ -29,7 +29,7 @@ function uid(p){ return (p||'id') + '-' + Date.now().toString(36) + Math.random(
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
 
 /* ---------- حالة فاضية ---------- */
-function emptyState(){
+function blankState(){
   return {
     v: 1,
     settings: {
@@ -63,7 +63,7 @@ function loadState(){
       if(s && s.v === 1){ S = s; return; }
     }
   }catch(e){ console.warn('load failed', e); }
-  S = emptyState();
+  S = blankState();
   saveState();
 }
 function saveState(){
@@ -72,7 +72,7 @@ function saveState(){
 }
 function resetAll(){
   const settings = Object.assign({}, S.settings);
-  S = emptyState();
+  S = blankState();
   S.settings = settings;
   saveState();
 }
