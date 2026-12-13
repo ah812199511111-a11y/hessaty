@@ -6,8 +6,9 @@ SCREENS.more = {
     const expTotal = S.expenses.filter(e => e.date.slice(0,7) === mk).reduce((a,e) => a + Number(e.amount||0), 0);
     const paidTotal = S.payments.filter(p => p.date.slice(0,7) === mk).reduce((a,p) => a + Number(p.amount||0), 0);
     return '<div class="card tight">' +
-      '<div class="row"><div class="brand" style="align-items:flex-start"><span style="font-weight:800;font-size:17px">' + esc(S.settings.teacherName || BRAND.name) + '</span>' +
-      '<span class="muted" style="font-size:11.5px">' + esc(BRAND.name) + ' • ' + esc(BRAND.mark) + ' — نسخة كاملة أوفلاين</span></div>' +
+      '<div class="row" style="align-items:flex-start">' +
+      '<div style="flex:1;min-width:0"><div style="font-weight:800;font-size:17px">' + esc(S.settings.teacherName || BRAND.name) + '</div>' +
+      '<div class="muted" style="font-size:11.5px">' + esc(BRAND.name) + ' • ' + esc(BRAND.mark) + ' — نسخة كاملة أوفلاين</div></div>' +
       '<span class="avatar">' + esc((S.settings.teacherName || BRAND.name).replace('أ. ', '').trim()[0] || '؟') + '</span></div>' +
       '<div class="hr"></div>' +
       '<div class="grid3" style="text-align:center">' +
@@ -16,13 +17,13 @@ SCREENS.more = {
         '<div><div class="muted">صافي الشهر</div><b style="color:var(--green)">' + plainMoney(paidTotal - expTotal) + '</b></div>' +
       '</div></div>' +
 
-      '<div class="sheet list-item" data-action="nav.go" data-path="/settings">' + ICONS.gear + '<span>الضبط</span></div>' +
-      '<div class="sheet list-item" data-action="nav.go" data-path="/calendar">' + ICONS.calendar + '<span>التقويم والجدول الأسبوعي</span></div>' +
-      '<div class="sheet list-item" data-action="nav.go" data-path="/expenses">' + ICONS.receipt + '<span>مصاريفي</span><span class="end">' + plainMoney(expTotal) + '</span></div>' +
-      '<div class="sheet list-item" data-action="nav.go" data-path="/archive">' + ICONS.archive + '<span>الأرشيف</span><span class="end">' + archivedStudents().length + '</span></div>' +
-      '<div class="sheet list-item" data-action="more.share">' + ICONS.share + '<span>مشاركة التطبيق</span></div>' +
-      '<div class="sheet list-item" data-action="more.full">' + ICONS.crown + '<span>النسخة الكاملة</span><span class="end">مفتوحة</span></div>' +
-      '<div class="sheet list-item danger" data-action="more.reset">' + ICONS.logout + '<span>تصفير البيانات</span></div>' +
+      '<div class="list-row" data-action="nav.go" data-path="/settings">' + ICONS.gear + '<span>الضبط</span></div>' +
+      '<div class="list-row" data-action="nav.go" data-path="/calendar">' + ICONS.calendar + '<span>التقويم والجدول الأسبوعي</span></div>' +
+      '<div class="list-row" data-action="nav.go" data-path="/expenses">' + ICONS.receipt + '<span>مصاريفي</span><span class="end">' + plainMoney(expTotal) + '</span></div>' +
+      '<div class="list-row" data-action="nav.go" data-path="/archive">' + ICONS.archive + '<span>الأرشيف</span><span class="end">' + archivedStudents().length + '</span></div>' +
+      '<div class="list-row" data-action="more.share">' + ICONS.share + '<span>مشاركة التطبيق</span></div>' +
+      '<div class="list-row" data-action="more.full">' + ICONS.crown + '<span>النسخة الكاملة</span><span class="end">مفتوحة</span></div>' +
+      '<div class="list-row danger" data-action="more.reset">' + ICONS.logout + '<span>تصفير البيانات</span></div>' +
       '<p class="small-note" style="text-align:center;margin-top:14px">' + esc(BRAND.name) + ' — ' + esc(BRAND.mark) + ' • إصدار ' + BRAND.version + '<br>بياناتك محفوظة على جهازك بس. مفيش سيرفر ومفيش حساب.</p>';
   }
 };
