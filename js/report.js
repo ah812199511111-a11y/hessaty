@@ -49,7 +49,7 @@ SCREENS.report = {
         '<div class="row" style="padding:7px 0;border-bottom:1px dashed var(--line)">' +
         '<div><b style="font-size:13.5px">' + monthLabel(r.mk) + '</b><div class="sub" style="font-size:11px;color:var(--mut)">' + plainMoney(r.due) + ' • مدفوع ' + plainMoney(r.paid) + '</div></div>' +
         (r.rem > 0
-          ? '<div class="row" style="gap:6px"><span class="chip red">متبقي ' + fmtNum(r.rem) + '</span><button class="chipbtn" data-action="rep.pay" data-id="' + st.id + '">سدد</button></div>'
+          ? '<div class="row" style="gap:6px"><span class="chip red">فاضل ' + fmtNum(r.rem) + '</span><button class="chipbtn" data-action="rep.pay" data-id="' + st.id + '">سدد</button></div>'
           : '<span class="chip green">مسدد</span>') +
         '</div>').join('') +
       '</div>';
@@ -69,12 +69,12 @@ action('rep.save', () => {
   const rating = (document.querySelector('[data-rating]') || {}).value || '';
   const notes = (document.querySelector('[data-notes]') || {}).value || '';
   S.evaluations[mk][st.id] = { weeks, rating, notes };
-  saveState(); toast('تم احفظ التقييم');
+  saveState(); toast('اتحفظ التقييم');
 });
 action('rep.pay', el => {
   const st = getStudent(el.dataset.id);
   const l = studentLedger(st);
-  promptAmount('سدد لـ ' + st.name, Math.max(0, l.arrears), (amount, note, date) => {
+  promptAmount('دفع لـ ' + st.name, Math.max(0, l.arrears), (amount, note, date) => {
     const p = addPayment(st, amount, note, date);
     go('/receipt/' + p.id);
   });
