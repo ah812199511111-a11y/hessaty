@@ -302,7 +302,7 @@ html[data-dark="1"] .toast{background:#3A3428}
 .gate{width:100%;max-width:420px;margin:0 auto;text-align:center}
 .gate-logo img{width:88px;height:88px;border-radius:22px;box-shadow:var(--shadow-2);display:inline-block}
 .gate-brand{display:flex;flex-direction:column;align-items:center;margin-top:18px;overflow:visible}
-.brand-word{display:block;overflow:visible;color:var(--ink);font-family:'Noto Kufi Arabic',Cairo,sans-serif}
+.brand-word{display:block;overflow:visible;color:var(--ink)}
 .gate-brand .brand-word{width:auto;height:auto;max-width:78%}
 .gate-brand .bmark{display:block;font-size:10px;line-height:1.4;letter-spacing:12px;text-indent:12px;color:var(--acc);font-weight:700;margin-top:10px}
 .gate-sub{color:var(--mut);font-size:13px;margin:8px 0 18px}
