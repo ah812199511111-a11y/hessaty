@@ -28,7 +28,7 @@ SCREENS.home = {
       html += '<div class="card" style="text-align:center;padding:20px 16px">' +
         '<div style="font-size:30px;line-height:1">✦</div>' +
         '<div style="font-weight:800;font-size:16px;margin-top:6px">أهلاً ' + esc((S.settings.teacherName || '').replace('أ. ', '') || 'بيك') + '</div>' +
-        '<p class="small-note" style="margin:6px 0 14px">ابدأ بمجموعة (أيامها وميعادها)، وبعدها ضيف الطلاب عليها.</p>' +
+        '<p class="small-note" style="margin:6px 0 14px">ابدأ بمجموعة (أيامها وميعادها)، وبعدها ضيف الطلبة عليها.</p>' +
         '<div class="item-actions" style="margin-top:0">' +
           '<button class="btn btn-gold" data-action="group.add">' + ICONS.plus + ' مجموعة جديدة</button>' +
           '<button class="btn btn-outline" data-action="student.add">' + ICONS.plus + ' طالب جديد</button>' +
@@ -37,11 +37,11 @@ SCREENS.home = {
 
     /* hero */
     html += '<div class="hero">' +
-      '<div class="hero-top">المحصل • ' + monthLabel(mk) + '</div>' +
+      '<div class="hero-top">اللي اتلم • ' + monthLabel(mk) + '</div>' +
       '<div class="hero-amount"><span class="cur">' + cur() + '</span><bdi class="num">' + fmtNum(collected) + '</bdi></div>' +
       '<div class="hero-bottom">' +
         '<span class="hero-pill">سدد ' + fmtNum(paidCount) + ' من ' + fmtNum(totalStudents) + '</span>' +
-        '<span class="hero-rem">المتبقي <b>' + plainMoney(remaining) + '</b></span>' +
+        '<span class="hero-rem">الفاضل <b>' + plainMoney(remaining) + '</b></span>' +
       '</div></div>';
 
     /* خزنة اليوم */
@@ -55,13 +55,13 @@ SCREENS.home = {
       '</div>' +
       '<div class="row"><span class="small-note">' + day.payments.length + ' دفعة • ' + day.expenses.length + ' مصروف</span>' +
       (day.closed
-        ? '<button class="btn btn-sm btn-soft" data-action="home.reopenDay">إعادة فتح اليوم</button>'
+        ? '<button class="btn btn-sm btn-soft" data-action="home.reopenDay">افتح اليوم تاني</button>'
         : '<button class="btn btn-sm btn-gold" data-action="home.closeDay">اقفل اليوم</button>') +
       '</div></div>';
 
-    /* إحصائيات الشهر */
+    /* أرقام الشهر */
     html += '<div class="card">' +
-      '<div class="card-head"><span class="t">إحصائيات الشهر</span><span class="muted">' + monthLabel(mk) + '</span></div>' +
+      '<div class="card-head"><span class="t">أرقام الشهر</span><span class="muted">' + monthLabel(mk) + '</span></div>' +
       '<div class="grid2" style="gap:8px">' +
         miniStat('نسبة الحضور', ms.pct + '%', 'var(--green)') +
         miniStat('متأخرين', fmtNum(ms.debtors), 'var(--red)') +
@@ -78,7 +78,7 @@ SCREENS.home = {
 
     /* دوائر الشهر */
     html += '<div class="card">' + statsGrid([
-      [totalStudents, 'الطلاب', 'acc'],
+      [totalStudents, 'الطلبة', 'acc'],
       [ms.present, 'حضور الشهر', 'green'],
       [S.groups.filter(g => !g.archived).length, 'المجموعات', 'blue'],
       [ms.absent, 'غياب الشهر', 'red'],
@@ -92,8 +92,8 @@ SCREENS.home = {
     html += '<div class="grid2">' +
       '<div class="card" style="margin-bottom:0">' +
         '<div class="card-head"><span class="t">الرسوم</span><span class="muted">' + monthShort(mk) + '</span></div>' +
-        '<div class="small-note">المحصل</div><b style="color:var(--green);font-size:19px">' + money(ms.paid) + '</b>' +
-        '<div class="small-note" style="margin-top:8px">المتبقي</div><b style="color:var(--red);font-size:19px">' + money(remaining) + '</b>' +
+        '<div class="small-note">اللي اتلم</div><b style="color:var(--green);font-size:19px">' + money(ms.paid) + '</b>' +
+        '<div class="small-note" style="margin-top:8px">الفاضل</div><b style="color:var(--red);font-size:19px">' + money(remaining) + '</b>' +
       '</div>' +
       '<div class="card" style="margin-bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center">' +
         donut(ms.pct) +
@@ -166,7 +166,7 @@ action('home.closeDay', () => {
 });
 action('home.reopenDay', () => {
   const dk = todayKey();
-  confirmSheet('إعادة فتح اليوم؟', 'هتقدر تسجل دفعات ومصاريف تاني على نفس اليوم.', 'إعادة الفتح', () => {
+  confirmSheet('افتح اليوم تاني؟', 'هتقدر تسجل دفعات ومصاريف تاني على نفس اليوم.', 'إعادة الفتح', () => {
     delete S.closed[dk]; saveState(); rerender();
   });
 });
