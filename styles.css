@@ -164,7 +164,7 @@ html[data-dark="1"] .chip.pink{background:#33202A}
 .item-top .sub{font-size:11.5px;color:var(--mut);margin-top:1px}
 .item-top .badges{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
 .item-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.item-actions .btn{flex:1 1 auto;min-width:72px}
+.item-actions .btn{flex:1 1 0;min-width:0;padding:9px 8px;font-size:12.5px}
 
 /* progress */
 .bar{height:8px;border-radius:8px;background:var(--bg-soft);overflow:hidden;display:flex;margin-top:6px}
@@ -247,10 +247,11 @@ html[data-dark="1"] .chip.pink{background:#33202A}
 .sheet.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .sheet .grab{width:42px;height:4px;border-radius:4px;background:var(--line);margin:6px auto 12px}
 .sheet h3{margin:0 0 12px;font-size:16.5px;font-weight:800;text-align:center}
-.sheet .list-item{display:flex;align-items:center;gap:10px;padding:14px 12px;border:1px solid var(--line);border-radius:14px;margin-bottom:9px;font-weight:700;font-size:14px;background:var(--card)}
-.sheet .list-item svg{width:19px;height:19px;color:var(--acc)}
-.sheet .list-item.danger svg,.sheet .list-item.danger{color:var(--red)}
-.sheet .list-item .end{margin-inline-start:auto;color:var(--mut);font-weight:600;font-size:12px}
+.list-row{display:flex;align-items:center;gap:10px;padding:14px 12px;border:1px solid var(--line);border-radius:14px;margin-bottom:9px;font-weight:700;font-size:14px;background:var(--card);width:100%;text-align:right}
+.list-row svg{width:19px;height:19px;flex:0 0 auto;color:var(--acc)}
+.list-row.danger svg,.list-row.danger{color:var(--red)}
+.list-row .end{margin-inline-start:auto;color:var(--mut);font-weight:600;font-size:12px}
+.list-row:active{background:var(--card-2)}
 
 /* toast */
 .toast{
@@ -276,6 +277,10 @@ html[data-dark="1"] .toast{background:#3A3428}
   .print-only{display:block!important}
 }
 .print-only{display:none}
+
+.card-head .t svg{width:15px;height:15px;vertical-align:-3px;margin-inline-end:5px}
+.kv svg,.small-note svg{width:14px;height:14px;vertical-align:-2px}
+.money{white-space:nowrap}
 
 /* misc */
 .kv{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--line)}
