@@ -8,7 +8,8 @@ function parseHash(){
 function topbarHTML(route, scr){
   const isHome = route.name === 'home';
   const title = isHome ? brandLockup() : '<h1>' + esc(typeof scr.title === 'function' ? scr.title(route.param) : scr.title) + '</h1>';
-  const backBtn = scr.back ? '<button class="icon-btn start" data-action="nav.back" aria-label="رجوع">' + ICONS.back + '</button>' : '';
+  const showBack = route.name !== 'home' && route.name !== 'setup' && route.name !== 'lock';
+  const backBtn = showBack ? '<button class="icon-btn start" data-action="nav.back" aria-label="رجوع">' + ICONS.back + '</button>' : '';
   const searchBtn = scr.search === false ? '' : '<button class="icon-btn" data-action="nav.search" aria-label="بحث">' + ICONS.search + '</button>';
   return backBtn + title + searchBtn;
 }
