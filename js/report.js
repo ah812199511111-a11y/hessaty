@@ -3,12 +3,12 @@ let repMonth = null;
 let repStudent = null;
 
 SCREENS.report = {
-  title: 'التقرير الشهري',
+  title: 'تقرير الشهر',
   render(){
     if(!repMonth) repMonth = thisMonth();
     const mk = repMonth;
     const list = activeStudents();
-    if(!list.length) return emptyState('ضيف طلاب الأول عشان يبقى فيه تقرير', 'الطلاب', 'nav.go');
+    if(!list.length) return emptyState('ضيف طلاب الأول عشان يبقى فيه تقرير', 'الطلبة', 'nav.go');
     if(!repStudent || !getStudent(repStudent)) repStudent = list[0].id;
     const st = getStudent(repStudent);
     const rep = studentMonthReport(st, mk);
@@ -31,9 +31,9 @@ SCREENS.report = {
         '<div><div class="muted">التقييم</div><b style="font-size:18px">' + (rep.rating.n ? rep.rating.avg.toFixed(1) : '—') + '</b></div>' +
       '</div></div>';
 
-    /* التقييم الشهري */
+    /* تقييم الشهر */
     html += '<div class="card">' +
-      '<div class="card-head"><span class="t">التقييم الشهري</span><span class="muted">من 10 لكل أسبوع</span></div>' +
+      '<div class="card-head"><span class="t">تقييم الشهر</span><span class="muted">من 10 لكل أسبوع</span></div>' +
       '<div class="grid3" style="gap:8px;margin-bottom:10px">' +
       [0,1,2,3,4].map(i => '<div class="field" style="margin:0"><label style="text-align:center">أ' + (i+1) + '</label>' +
         '<input class="input num" style="text-align:center;padding:9px 4px" type="number" min="0" max="10" inputmode="numeric" data-week="' + i + '" value="' + (ev.weeks[i] == null ? '' : ev.weeks[i]) + '"></div>').join('') +
@@ -41,10 +41,10 @@ SCREENS.report = {
       '<div class="field"><label>التقييم العام</label><select class="select" data-rating>' +
         LEVELS.map(l => '<option' + (ev.rating === l ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></div>' +
       '<div class="field"><label>ملاحظات</label><textarea class="textarea" data-notes placeholder="ملاحظات تظهر في التقرير">' + esc(ev.notes || '') + '</textarea></div>' +
-      '<button class="btn btn-block btn-gold" data-action="rep.save">حفظ التقييم</button></div>';
+      '<button class="btn btn-block btn-gold" data-action="rep.save">احفظ التقييم</button></div>';
 
     /* الرسوم */
-    html += '<div class="sec-title">الرسوم الشهرية</div><div class="card">' +
+    html += '<div class="sec-title">رسوم الشهر</div><div class="card">' +
       studentLedger(st).rows.slice(-4).reverse().map(r =>
         '<div class="row" style="padding:7px 0;border-bottom:1px dashed var(--line)">' +
         '<div><b style="font-size:13.5px">' + monthLabel(r.mk) + '</b><div class="sub" style="font-size:11px;color:var(--mut)">' + plainMoney(r.due) + ' • مدفوع ' + plainMoney(r.paid) + '</div></div>' +
@@ -54,7 +54,7 @@ SCREENS.report = {
         '</div>').join('') +
       '</div>';
 
-    html += '<button class="btn btn-block btn-gold" data-action="rep.open" data-id="' + st.id + '" style="margin-top:4px">التقرير الشهري للطالب</button>';
+    html += '<button class="btn btn-block btn-gold" data-action="rep.open" data-id="' + st.id + '" style="margin-top:4px">تقرير الشهر للطالب</button>';
     return html;
   }
 };
@@ -69,7 +69,7 @@ action('rep.save', () => {
   const rating = (document.querySelector('[data-rating]') || {}).value || '';
   const notes = (document.querySelector('[data-notes]') || {}).value || '';
   S.evaluations[mk][st.id] = { weeks, rating, notes };
-  saveState(); toast('تم حفظ التقييم');
+  saveState(); toast('تم احفظ التقييم');
 });
 action('rep.pay', el => {
   const st = getStudent(el.dataset.id);
@@ -83,7 +83,7 @@ action('rep.open', el => go('/studentReport/' + el.dataset.id));
 
 /* ---------- تقرير الطالب ---------- */
 SCREENS.studentReport = {
-  title: () => 'التقرير الشهري للطالب',
+  title: () => 'تقرير الشهر للطالب',
   back: true,
   render(id){
     const st = getStudent(id);
@@ -104,21 +104,21 @@ SCREENS.studentReport = {
       '<div class="kv"><span class="k">الغياب</span><span class="v" style="color:var(--red)">' + rep.m.absent + ' حصة</span></div>' +
       '<div class="kv"><span class="k">نسبة الحضور</span><span class="v">' + pct + '%</span></div>' +
       '<div class="kv"><span class="k">التقييم</span><span class="v">' + (rep.rating.n ? rep.rating.avg.toFixed(1) + ' / 10' : '—') + ' • ' + esc(rep.ev.rating || 'غير محدد') + '</span></div>' +
-      '<div class="kv"><span class="k">المستحق</span><span class="v">' + plainMoney(rep.row.due) + '</span></div>' +
-      '<div class="kv"><span class="k">المدفوع</span><span class="v" style="color:var(--green)">' + plainMoney(rep.row.paid) + '</span></div>' +
-      '<div class="kv"><span class="k">المتبقي</span><span class="v" style="color:var(--red)">' + plainMoney(rep.row.rem) + '</span></div>' +
+      '<div class="kv"><span class="k">المطلوب</span><span class="v">' + plainMoney(rep.row.due) + '</span></div>' +
+      '<div class="kv"><span class="k">اللي اتدفع</span><span class="v" style="color:var(--green)">' + plainMoney(rep.row.paid) + '</span></div>' +
+      '<div class="kv"><span class="k">الفاضل</span><span class="v" style="color:var(--red)">' + plainMoney(rep.row.rem) + '</span></div>' +
       (l.arrears > rep.row.rem ? '<div class="kv"><span class="k">متأخرات سابقة</span><span class="v" style="color:var(--red)">' + plainMoney(l.arrears - rep.row.rem) + '</span></div>' : '') +
       (rep.ev.notes ? '<div class="hr"></div><div class="small-note">ملاحظات: ' + esc(rep.ev.notes) + '</div>' : '') +
       '</div>';
 
-    html += '<div class="sec-title">أيام الغياب</div>';
+    html += '<div class="sec-title">أيام غياب</div>';
     if(!rep.absences.length) html += '<div class="card tight"><span class="muted">مفيش غياب الشهر ده</span></div>';
     rep.absences.forEach(dk => {
       const note = (attOf(dk, st.id) || {}).note;
       html += '<div class="item tight"><div class="row"><span class="chip red">' + fmtDate(dk) + '</span><span class="small-note">' + dayName(dk) + (note ? ' • ' + esc(note) : '') + '</span></div></div>';
     });
 
-    html += '<div class="sec-title">أيام الحضور</div><div class="card tight"><div class="row wrap" style="gap:6px">' +
+    html += '<div class="sec-title">أيام حضر</div><div class="card tight"><div class="row wrap" style="gap:6px">' +
       (rep.presents.length ? rep.presents.map(dk => '<span class="chip green">' + parseISO(dk).getDate() + ' ' + monthShort(mk) + '</span>').join('') : '<span class="muted">مفيش حضور مسجل</span>') +
       '</div></div>';
 
@@ -139,7 +139,7 @@ action('repShare.wa', el => {
     'الحضور: ' + rep.m.present + ' حصة\n' +
     'الغياب: ' + rep.m.absent + ' حصة\n' +
     (rep.rating.n ? 'التقييم: ' + rep.rating.avg.toFixed(1) + '/10\n' : '') +
-    'المستحق: ' + plainMoney(rep.row.due) + ' — المدفوع: ' + plainMoney(rep.row.paid) + ' — المتبقي: ' + plainMoney(rep.row.rem) + '\n' +
+    'المطلوب: ' + plainMoney(rep.row.due) + ' — اللي اتدفع: ' + plainMoney(rep.row.paid) + ' — الفاضل: ' + plainMoney(rep.row.rem) + '\n' +
     (rep.ev.notes ? 'ملاحظات: ' + rep.ev.notes + '\n' : '') +
     '\n' + BRAND.name + ' — ' + (S.settings.teacherName || '');
   const link = waLink(st.guardianPhone, txt);
