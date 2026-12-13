@@ -72,6 +72,16 @@ SCREENS.settings = {
       STAGES.map(stage => '<div class="field"><label>' + stage + '</label><input class="input num" type="number" inputmode="decimal" data-stage="' + stage + '" value="' + (s.stageFees[stage] || 0) + '"></div>').join('') +
       '<button class="btn btn-block btn-gold" data-action="set.fees">حفظ الرسوم</button></div>';
 
+    html += '<div class="card"><div class="card-head"><span class="t">قفل التطبيق</span><span class="chip ' + (s.passHash ? 'green' : '') + '">' + (s.passHash ? 'مفعّل' : 'مقفول') + '</span></div>' +
+      (s.passHash
+        ? '<div class="item-actions" style="margin-top:0">' +
+            '<button class="btn btn-sm btn-gold" data-action="lock.change">تغيير الباسوورد</button>' +
+            '<button class="btn btn-sm btn-soft" data-action="lock.disable">إيقاف القفل</button>' +
+            '<button class="btn btn-sm btn-outline" data-action="lock.now">اقفل دلوقتي</button>' +
+          '</div>'
+        : '<button class="btn btn-block btn-gold" data-action="lock.set">تشغيل الباسوورد</button>') +
+      '</div>';
+
     html += '<div class="card"><div class="field" style="margin-bottom:0"><label>العملة</label><input class="input" data-action="set.currency" value="' + esc(s.currency) + '"></div></div>';
 
     html += '<div class="card"><div class="card-head"><span class="t">نسخة احتياطية</span></div>' +
@@ -198,3 +208,40 @@ SCREENS.archive = {
     }).join('');
   }
 };
+
+/* ---------- باسوورد ---------- */
+function passSheet(title, fields, onOk){
+  openSheet('<h3>' + esc(title) + '</h3>' +
+    fields.map(f => '<div class="field"><label>' + esc(f.label) + '</label><input class="input" type="password" data-p="' + f.key + '" autocomplete="off"></div>').join('') +
+    '<button class="btn btn-block btn-gold" data-save>حفظ</button>' +
+    '<div class="spacer"></div><button class="btn btn-block btn-soft" data-action="sheet.close">إلغاء</button>',
+    { onMount(sheet){
+      sheet.querySelector('[data-save]').onclick = () => {
+        const vals = {};
+        sheet.querySelectorAll('[data-p]').forEach(i => { vals[i.dataset.p] = i.value.trim(); });
+        onOk(vals, sheet);
+      };
+    }});
+}
+action('lock.set', () => {
+  passSheet('تشغيل باسوورد', [{ key:'p1', label:'الباسوورد الجديد (٤ أرقام أو نص)' }, { key:'p2', label:'تأكيد الباسوورد' }], (v) => {
+    if(!v.p1 || v.p1.length < 4){ toast('٤ حروف/أرقام على الأقل'); return; }
+    if(v.p1 !== v.p2){ toast('مش متطابق'); return; }
+    S.settings.passHash = hashPass(v.p1); saveState(); closeSheet(); rerender(); toast('القفل اتفعّل');
+  });
+});
+action('lock.change', () => {
+  passSheet('تغيير الباسوورد', [{ key:'old', label:'الباسوورد الحالي' }, { key:'p1', label:'الباسوورد الجديد' }, { key:'p2', label:'تأكيد الجديد' }], (v) => {
+    if(hashPass(v.old) !== S.settings.passHash){ toast('الباسوورد الحالي غلط'); return; }
+    if(!v.p1 || v.p1.length < 4){ toast('٤ حروف/أرقام على الأقل'); return; }
+    if(v.p1 !== v.p2){ toast('مش متطابق'); return; }
+    S.settings.passHash = hashPass(v.p1); saveState(); closeSheet(); rerender(); toast('اتغير');
+  });
+});
+action('lock.disable', () => {
+  passSheet('إيقاف القفل', [{ key:'old', label:'الباسوورد الحالي' }], (v) => {
+    if(hashPass(v.old) !== S.settings.passHash){ toast('الباسوورد غلط'); return; }
+    S.settings.passHash = ''; saveState(); closeSheet(); rerender(); toast('القفل اتوقف');
+  });
+});
+action('lock.now', () => { unlocked = false; rerender(); });
