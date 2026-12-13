@@ -1,8 +1,8 @@
-/* ===== الطلاب ===== */
+/* ===== الطلبة ===== */
 let studentFilter = 'all';
 
 SCREENS.students = {
-  title: 'الطلاب',
+  title: 'الطلبة',
   render(){
     const dk = todayKey();
     const mk = thisMonth();
@@ -12,7 +12,7 @@ SCREENS.students = {
     const unpaidCount = activeStudents().filter(st => { const r = studentLedger(st).rows.find(x => x.mk === mk); return r && r.rem > 0; }).length;
 
     let html = '';
-    html += '<div class="card tight"><div class="row"><span class="muted">عدد الطلاب</span><b style="font-size:20px">' + activeStudents().length + '</b></div></div>';
+    html += '<div class="card tight"><div class="row"><span class="muted">عدد الطلبة</span><b style="font-size:20px">' + activeStudents().length + '</b></div></div>';
     html += '<div class="row" style="margin-bottom:10px">' +
       '<button class="btn btn-gold" data-action="student.add">' + ICONS.plus + ' طالب جديد</button>' +
       '<button class="btn btn-icon btn-soft" data-action="nav.search" aria-label="بحث">' + ICONS.search + '</button></div>';
@@ -28,7 +28,7 @@ SCREENS.students = {
       '</select></div>';
 
     if(!list.length){
-      return html + emptyState('مفيش طلاب هنا لسه. ابدأ بإضافة طالب.', 'إضافة طالب', 'student.add');
+      return html + emptyState('مفيش طلاب هنا لسه. ابدأ بضيف طالب.', 'ضيف طالب', 'student.add');
     }
     list.forEach((st, i) => {
       const l = studentLedger(st);
@@ -49,8 +49,8 @@ SCREENS.students = {
         '<div class="item-actions">' +
           '<button class="btn btn-sm btn-green" data-action="student.call" data-id="' + st.id + '">' + ICONS.phone + ' اتصال</button>' +
           '<button class="btn btn-sm btn-green" data-action="student.wa" data-id="' + st.id + '">' + ICONS.whatsapp + ' واتساب</button>' +
-          '<button class="btn btn-sm btn-outline" data-action="student.edit" data-id="' + st.id + '">' + ICONS.edit + ' تعديل</button>' +
-          '<button class="btn btn-sm btn-red" data-action="student.del" data-id="' + st.id + '">' + ICONS.trash + ' حذف</button>' +
+          '<button class="btn btn-sm btn-outline" data-action="student.edit" data-id="' + st.id + '">' + ICONS.edit + ' عدّل</button>' +
+          '<button class="btn btn-sm btn-red" data-action="student.del" data-id="' + st.id + '">' + ICONS.trash + ' امسح</button>' +
         '</div></div>';
     });
     return html;
@@ -85,21 +85,21 @@ SCREENS.student = {
       '<div class="item-actions">' +
         '<button class="btn btn-sm btn-green" data-action="student.call" data-id="' + st.id + '">' + ICONS.phone + ' اتصال</button>' +
         '<button class="btn btn-sm btn-green" data-action="student.wa" data-id="' + st.id + '">' + ICONS.whatsapp + ' واتساب</button>' +
-        '<button class="btn btn-sm btn-outline" data-action="student.edit" data-id="' + st.id + '">' + ICONS.edit + ' تعديل البيانات</button>' +
-        '<button class="btn btn-sm btn-red" data-action="student.del" data-id="' + st.id + '">' + ICONS.trash + ' حذف</button>' +
+        '<button class="btn btn-sm btn-outline" data-action="student.edit" data-id="' + st.id + '">' + ICONS.edit + ' عدّل البيانات</button>' +
+        '<button class="btn btn-sm btn-red" data-action="student.del" data-id="' + st.id + '">' + ICONS.trash + ' امسح</button>' +
       '</div></div>';
 
     /* المستوى */
     html += '<div class="card tight"><div class="row"><div><div class="muted">المستوى</div><b>' + esc(st.level || 'غير محدد') + '</b></div>' +
-      '<button class="btn btn-sm btn-gold" data-action="student.level" data-id="' + st.id + '">تغيير المستوى</button></div></div>';
+      '<button class="btn btn-sm btn-gold" data-action="student.level" data-id="' + st.id + '">غيّر المستوى</button></div></div>';
 
     /* الحساب */
     html += '<div class="card">' +
       '<div class="card-head"><span class="t">الحساب • ' + monthLabel(mk) + '</span>' +
         '<button class="chipbtn" data-action="student.pay" data-id="' + st.id + '">+ استلم دفعة</button></div>' +
       '<div class="row"><span class="muted">المطلوب</span><b>' + money(l.current.due) + '</b></div>' +
-      '<div class="row"><span class="muted">المدفوع</span><b style="color:var(--green)">' + money(l.current.paid) + '</b></div>' +
-      '<div class="row"><span class="muted">المتبقي</span><b style="color:var(--red)">' + money(l.current.rem) + '</b></div>' +
+      '<div class="row"><span class="muted">اللي اتدفع</span><b style="color:var(--green)">' + money(l.current.paid) + '</b></div>' +
+      '<div class="row"><span class="muted">الفاضل</span><b style="color:var(--red)">' + money(l.current.rem) + '</b></div>' +
       progressBar(l.current.paid, 0, l.current.due) +
       (l.arrears > 0 ? '<div class="row" style="margin-top:8px"><span class="chip red">متأخرات ' + plainMoney(l.arrears) + '</span>' +
         '<button class="btn btn-sm btn-green" data-action="student.remind" data-id="' + st.id + '">' + ICONS.whatsapp + ' تذكير</button></div>' : '') +
@@ -107,14 +107,14 @@ SCREENS.student = {
 
     /* الحضور والغياب */
     html += '<div class="grid2">' +
-      '<div class="card" style="margin-bottom:0;text-align:center"><div class="muted">إجمالي الحضور</div><b style="color:var(--green);font-size:24px">' + allPresents.length + '</b></div>' +
-      '<div class="card" style="margin-bottom:0;text-align:center"><div class="muted">إجمالي الغياب</div><b style="color:var(--red);font-size:24px">' + allAbsents.length + '</b></div>' +
+      '<div class="card" style="margin-bottom:0;text-align:center"><div class="muted">حضور كله</div><b style="color:var(--green);font-size:24px">' + allPresents.length + '</b></div>' +
+      '<div class="card" style="margin-bottom:0;text-align:center"><div class="muted">غياب كله</div><b style="color:var(--red);font-size:24px">' + allAbsents.length + '</b></div>' +
       '</div>';
 
     /* التقييم */
     html += '<div class="card tight" style="margin-top:12px"><div class="row"><div><div class="muted">متوسط التقييم (الشهر)</div>' +
       '<b>' + (rating.n ? rating.avg.toFixed(1) + ' / 10' : 'لسه مفيش') + '</b></div>' +
-      '<button class="btn btn-sm btn-outline" data-action="nav.go" data-path="/studentReport/' + st.id + '">التقرير الشهري</button></div></div>';
+      '<button class="btn btn-sm btn-outline" data-action="nav.go" data-path="/studentReport/' + st.id + '">تقرير الشهر</button></div></div>';
 
     /* سجل الغياب */
     html += '<div class="sec-title">سجل الغياب (بالتاريخ)</div>';
@@ -133,13 +133,13 @@ SCREENS.student = {
     });
 
     /* إدارة */
-    html += '<div class="sec-title">إدارة الطالب</div><div class="card">' +
+    html += '<div class="sec-title">بيانات الطالب</div><div class="card">' +
       '<div class="item-actions" style="margin-top:0">' +
       (st.archived
         ? '<button class="btn btn-sm btn-soft" data-action="student.unarchive" data-id="' + st.id + '">' + ICONS.archive + ' رجوع من الأرشيف</button>'
         : '<button class="btn btn-sm btn-soft" data-action="student.archive" data-id="' + st.id + '">' + ICONS.archive + ' أرشفة</button>') +
       (st.active
-        ? '<button class="btn btn-sm btn-soft" data-action="student.suspend" data-id="' + st.id + '">إيقاف مؤقت</button>'
+        ? '<button class="btn btn-sm btn-soft" data-action="student.suspend" data-id="' + st.id + '">وقّف مؤقتًا</button>'
         : '<button class="btn btn-sm btn-green" data-action="student.resume" data-id="' + st.id + '">تشغيل تاني</button>') +
       '<button class="btn btn-sm btn-outline" data-action="student.transfer" data-id="' + st.id + '">نقل لمجموعة</button>' +
       '</div>' +
@@ -156,7 +156,7 @@ function openStudentForm(st){
   const chips = S.groups.filter(g => !g.archived).map(g =>
     '<button type="button" class="chipbtn ' + ((s.groupIds || []).includes(g.id) ? 'on' : '') + '" data-gid="' + g.id + '">' + esc(g.name) + '</button>').join('');
   openSheet(
-    '<h3>' + (isNew ? 'طالب جديد' : 'تعديل بيانات الطالب') + '</h3>' +
+    '<h3>' + (isNew ? 'طالب جديد' : 'عدّل بيانات الطالب') + '</h3>' +
     '<div class="field"><label>الاسم *</label><input class="input" data-f="name" value="' + esc(s.name || '') + '" placeholder="اسم الطالب"></div>' +
     '<div class="field"><label>المجموعات</label><div class="row wrap" style="gap:6px">' + (chips || '<span class="muted">مفيش مجموعات — اعمل مجموعة الأول</span>') + '</div></div>' +
     '<div class="field"><label>اسم ولي الأمر</label><input class="input" data-f="guardianName" value="' + esc(s.guardianName || '') + '"></div>' +
@@ -169,7 +169,7 @@ function openStudentForm(st){
     '<div class="field"><label>خصم شهري (' + cur() + ')</label><input class="input num" type="number" inputmode="decimal" data-f="discount" value="' + (s.discount || 0) + '"></div></div>' +
     '<div class="field"><label>سعر خاص شهري (اختياري)</label><input class="input num" type="number" inputmode="decimal" data-f="feeOverride" value="' + (s.feeOverride == null ? '' : s.feeOverride) + '" placeholder="سيبها فاضية = سعر المجموعة"></div>' +
     '<div class="field"><label>ملاحظات</label><textarea class="textarea" data-f="notes">' + esc(s.notes || '') + '</textarea></div>' +
-    '<button class="btn btn-block btn-gold" data-save>حفظ</button>' +
+    '<button class="btn btn-block btn-gold" data-save>احفظ</button>' +
     '<div class="spacer"></div><button class="btn btn-block btn-soft" data-action="sheet.close">إلغاء</button>',
     { onMount(sheet){
       const chosen = new Set(s.groupIds || []);
@@ -196,9 +196,9 @@ function openStudentForm(st){
         };
         if(isNew){
           S.students.push(Object.assign({ id: uid('s'), active: true, archived: false, createdAt: todayKey() }, data));
-          saveState(); closeSheet(); go('/students'); toast('تمت إضافة ' + name);
+          saveState(); closeSheet(); go('/students'); toast('تمت ضيف ' + name);
         } else {
-          Object.assign(st, data); saveState(); closeSheet(); rerender(); toast('تم الحفظ');
+          Object.assign(st, data); saveState(); closeSheet(); rerender(); toast('اتحفظ');
         }
       };
     }}
@@ -227,12 +227,12 @@ action('student.level', el => {
 action('student.del', el => {
   const st = getStudent(el.dataset.id);
   if(!st) return;
-  confirmSheet('حذف ' + st.name + '؟', 'كل سجلات الحضور والدفعات بتاعته هتتشال. لو عايز تحتفظ بالسجل، استخدم الأرشفة.', 'حذف نهائي', () => {
+  confirmSheet('امسح ' + st.name + '؟', 'كل سجلات الحضور والدفعات بتاعته هتتشال. لو عايز تحتفظ بالسجل، استخدم الأرشفة.', 'امسح نهائي', () => {
     S.students = S.students.filter(x => x.id !== st.id);
     S.payments = S.payments.filter(p => p.studentId !== st.id);
     S.extras = S.extras.filter(x => x.studentId !== st.id);
     Object.keys(S.attendance).forEach(dk => { delete S.attendance[dk][st.id]; });
-    saveState(); go('/students'); toast('تم الحذف');
+    saveState(); go('/students'); toast('اتمسح');
   }, true);
 });
 action('student.archive', el => {
@@ -271,7 +271,7 @@ action('student.wa', el => {
   if(!st) return;
   const l = studentLedger(st);
   const opts = [
-    { k:'fees', label:'تذكير رسوم', text:'السلام عليكم ' + (st.guardianName || '') + '،\nتذكير برسوم ' + st.name + ' لشهر ' + monthLabel(thisMonth()) + ':\nالمطلوب ' + plainMoney(l.current.due) + ' — المدفوع ' + plainMoney(l.current.paid) + ' — المتبقي ' + plainMoney(l.current.rem) + '.' + (l.arrears > l.current.rem ? '\nالمتأخرات كلها: ' + plainMoney(l.arrears) + '.' : '') + '\nشكرًا.' },
+    { k:'fees', label:'تذكير رسوم', text:'السلام عليكم ' + (st.guardianName || '') + '،\nتذكير برسوم ' + st.name + ' لشهر ' + monthLabel(thisMonth()) + ':\nالمطلوب ' + plainMoney(l.current.due) + ' — اللي اتدفع ' + plainMoney(l.current.paid) + ' — الفاضل ' + plainMoney(l.current.rem) + '.' + (l.arrears > l.current.rem ? '\nالمتأخرات كلها: ' + plainMoney(l.arrears) + '.' : '') + '\nشكرًا.' },
     { k:'abs', label:'غياب', text:'السلام عليكم ' + (st.guardianName || '') + '،\n' + st.name + ' غاب النهارده ' + fmtDate(todayKey()) + '. لو فيه عذر، طمّنا عليه.' },
     { k:'ok', label:'اطمئنان', text:'السلام عليكم ' + (st.guardianName || '') + '،\nبنطمن على ' + st.name + ' — مستواه وحضوره بيتابعوا معانا. شكرًا.' }
   ];
