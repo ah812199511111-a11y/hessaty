@@ -20,7 +20,7 @@ SCREENS.setup = {
         '</div>' +
         '<div class="hr"></div>' +
         '<div class="field"><label>باسوورد التطبيق (٤ أرقام أو نص)</label>' +
-          '<input class="input" type="password" data-f="pass" autocomplete="new-password" placeholder="سيبها فاضية لو مش عايز قفل"></div>' +
+          '<input class="input" type="password" data-f="pass" autocomplete="new-password" placeholder="اختياري"></div>' +
         '<div class="field"><label>تأكيد الباسوورد</label>' +
           '<input class="input" type="password" data-f="pass2" autocomplete="new-password"></div>' +
         '<button class="btn btn-block btn-gold" data-action="setup.finish">ابدأ</button>' +
@@ -66,7 +66,7 @@ SCREENS.lock = {
       '<p class="gate-sub">' + (S.settings.teacherName ? esc(S.settings.teacherName) : '') + '</p>' +
       '<div class="card">' +
         '<div class="field" style="margin-bottom:12px"><label>الباسوورد</label>' +
-          '<input class="input lock-input" type="password" data-f="pass" autocomplete="current-password" placeholder="••••" style="text-align:center;font-size:20px;letter-spacing:4px"></div>' +
+          '<input class="input lock-input" type="password" data-f="pass" autocomplete="current-password" style="text-align:center;font-size:20px;letter-spacing:6px"></div>' +
         '<button class="btn btn-block btn-gold" data-action="lock.open">فتح التطبيق</button>' +
         '<div class="spacer"></div>' +
         '<button class="btn btn-block btn-soft" data-action="lock.forgot">نسيت الباسوورد</button>' +
