@@ -81,7 +81,7 @@ function promptAmount(title, initial, onOk, opts){
     '<input class="input num" type="number" inputmode="decimal" step="any" value="' + (initial || '') + '" data-amount></div>' +
     (opts.note !== false ? '<div class="field"><label>ملاحظة (اختياري)</label><input class="input" data-note placeholder="مثال: دفعة أولى"></div>' : '') +
     (opts.dateField ? '<div class="field"><label>التاريخ</label><input class="input" type="date" value="' + todayKey() + '" data-date></div>' : '') +
-    '<button class="btn btn-block btn-gold" data-ok>حفظ</button>' +
+    '<button class="btn btn-block btn-gold" data-ok>احفظ</button>' +
     '<div class="spacer"></div><button class="btn btn-block btn-soft" data-cancel>إلغاء</button>',
     { onMount(sheet){
       const inp = sheet.querySelector('[data-amount]');
