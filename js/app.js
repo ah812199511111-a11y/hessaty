@@ -13,12 +13,25 @@ function topbarHTML(route, scr){
   return backBtn + title + searchBtn;
 }
 
+function renderGate(name){
+  document.getElementById('topbar').innerHTML = '';
+  document.getElementById('tabbar').innerHTML = '';
+  const main = document.getElementById('screen');
+  main.className = 'screen gate-screen';
+  main.innerHTML = SCREENS[name].render();
+  if(SCREENS[name].after) SCREENS[name].after();
+  window.scrollTo(0, 0);
+}
+
 function renderScreen(){
+  if(!S.settings.setupDone) return renderGate('setup');
+  if(S.settings.passHash && !unlocked) return renderGate('lock');
   const route = parseHash();
   const scr = SCREENS[route.name] || SCREENS.home;
   const top = document.getElementById('topbar');
   top.innerHTML = topbarHTML(route, scr);
   const main = document.getElementById('screen');
+  main.className = 'screen';
   try{
     main.innerHTML = scr.render(route.param);
   }catch(err){
