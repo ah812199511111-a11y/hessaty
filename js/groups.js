@@ -168,7 +168,7 @@ action('group.addStudent', el => {
   const avail = activeStudents().filter(s => !(s.groupIds || []).includes(gid));
   if(!avail.length){ toast('كل الطلاب موجودين في المجموعة'); return; }
   openSheet('<h3>ضيف طالب لـ ' + esc(groupName(gid)) + '</h3>' +
-    avail.map(s => '<div class="sheet list-item" data-sid="' + s.id + '"><span class="avatar">' + esc(s.name.trim()[0] || '؟') + '</span><span>' + esc(s.name) + '</span></div>').join(''),
+    avail.map(s => '<div class="list-row" data-sid="' + s.id + '"><span class="avatar">' + esc(s.name.trim()[0] || '؟') + '</span><span>' + esc(s.name) + '</span></div>').join(''),
     { onMount(sheet){
       sheet.querySelectorAll('[data-sid]').forEach(b => b.onclick = () => {
         const st = getStudent(b.dataset.sid);
