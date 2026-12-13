@@ -49,9 +49,9 @@ action('cal.day', el => {
   const isSes = activeStudents().some(st => studentHasSession(st, dk));
   const hol = isHoliday(dk);
   openSheet('<h3>' + fmtDate(dk) + ' — ' + dayName(dk) + '</h3>' +
-    '<div class="sheet list-item" data-do="att">' + ICONS.check + '<span>فتح الحضور</span></div>' +
-    '<div class="sheet list-item" data-do="holiday">' + ICONS.calendar + '<span>' + (hol ? 'إلغاء الإجازة' : 'تحديد إجازة') + '</span></div>' +
-    '<div class="sheet list-item" data-do="move">' + ICONS.share + '<span>نقل الحصة لتاريخ تاني</span></div>' +
+    '<div class="list-row" data-do="att">' + ICONS.check + '<span>فتح الحضور</span></div>' +
+    '<div class="list-row" data-do="holiday">' + ICONS.calendar + '<span>' + (hol ? 'إلغاء الإجازة' : 'تحديد إجازة') + '</span></div>' +
+    '<div class="list-row" data-do="move">' + ICONS.share + '<span>نقل الحصة لتاريخ تاني</span></div>' +
     (isSes ? '<p class="small-note" style="text-align:center">اليوم ده فيه حصة</p>' : '<p class="small-note" style="text-align:center">مفيش حصة في اليوم ده</p>'),
     { onMount(sheet){
       sheet.querySelectorAll('[data-do]').forEach(b => b.onclick = () => {
