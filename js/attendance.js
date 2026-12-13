@@ -32,7 +32,7 @@ SCREENS.attendance = {
         selectBox('att.month', AR_MONTHS.map((m, i) => ({ v: pad2(i+1), t: m })), pad2(d.getMonth()+1)) +
         selectBox('att.day', daysMenu(d.getFullYear(), d.getMonth()), pad2(d.getDate())) +
       '</div>' +
-      (isHoliday(dk) ? '<div class="row" style="margin-top:8px"><span class="chip red">إجازة — مش بتتحسب غياب</span><button class="chipbtn" data-action="att.unholiday">إلغاء الإجازة</button></div>' : '') +
+      (isHoliday(dk) ? '<div class="row" style="margin-top:8px"><span class="chip red">إجازة — مش بتتحسب غياب</span><button class="chipbtn" data-action="att.unholiday">شيل الإجازة</button></div>' : '') +
       '</div>';
 
     html += '<div class="card tight"><select class="select" data-action="att.group">' +
@@ -44,7 +44,7 @@ SCREENS.attendance = {
       '<button class="chipbtn ' + (attFilter === 'present' ? 'on' : '') + '" data-action="att.filter" data-v="present"><b>' + counts.present + '</b> حاضر</button>' +
       '<button class="chipbtn ' + (attFilter === 'absent' ? 'on' : '') + '" data-action="att.filter" data-v="absent"><b>' + counts.absent + '</b> غائب</button>' +
       '<button class="chipbtn ' + (attFilter === 'unmarked' ? 'on' : '') + '" data-action="att.filter" data-v="unmarked"><b>' + counts.unmarked + '</b> غير مسجل</button>' +
-      '<button class="btn btn-sm btn-outline" data-action="att.all">تحضير الكل</button>' +
+      '<button class="btn btn-sm btn-outline" data-action="att.all">علّم الكل حاضر</button>' +
       '<button class="btn btn-sm btn-soft" data-action="att.holiday">إجازة</button>' +
       '</div></div>';
 
@@ -62,7 +62,7 @@ SCREENS.attendance = {
         '<div class="item-top">' +
           '<span class="avatar ' + (r.status === 'present' ? 'green' : r.status === 'absent' ? 'pink' : '') + '">' + esc(st.name.trim()[0] || '؟') + '</span>' +
           '<div class="who"><div class="nm">' + esc(st.name) + '</div>' +
-            '<div class="sub">الشهور: حضور ' + mm.present + ' | غياب ' + mm.absent + ' | إجمالي الغياب ' + monthMarks(st.id, thisMonth()).absent + '</div></div>' +
+            '<div class="sub">الشهور: حضور ' + mm.present + ' | غياب ' + mm.absent + ' | غياب كله ' + monthMarks(st.id, thisMonth()).absent + '</div></div>' +
           (r.status ? badge(r.status === 'present' ? 'حاضر' : 'غائب', r.status === 'present' ? 'green' : 'red') : badge('غير مسجل')) +
         '</div>' +
         '<div class="item-actions">' +
@@ -136,7 +136,7 @@ action('att.stars', (el, ds, ev) => {
 action('att.all', () => {
   const list = studentsOnDay(attDate).filter(s => attGroup === 'all' || (s.groupIds || []).includes(attGroup));
   if(!list.length){ toast('مفيش طلاب'); return; }
-  confirmSheet('تحضير الكل؟', 'هيتسجل ' + list.length + ' طالب حاضر في ' + fmtDate(attDate) + '.', 'تحضير الكل', () => {
+  confirmSheet('علّم الكل حاضر؟', 'هيتسجل ' + list.length + ' طالب حاضر في ' + fmtDate(attDate) + '.', 'علّم الكل حاضر', () => {
     list.forEach(st => setAtt(attDate, st.id, 'present'));
     rerender(); toast('تم تحضير ' + list.length);
   });
