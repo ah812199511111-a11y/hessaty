@@ -81,9 +81,9 @@ function globalSearchSheet(){
         const gs = S.groups.filter(g => g.name.includes(q));
         let html = '';
         if(sts.length) html += '<div class="sec-title" style="margin-top:0">طلاب</div>' + sts.map(s =>
-          '<div class="sheet list-item" data-action="nav.go" data-path="/student/' + s.id + '" style="margin-bottom:8px"><span class="avatar">' + esc(s.name.trim()[0]||'؟') + '</span><span>' + esc(s.name) + '</span><span class="end">' + esc(groupsLabel(s)) + '</span></div>').join('');
+          '<div class="list-row" data-action="nav.go" data-path="/student/' + s.id + '" style="margin-bottom:8px"><span class="avatar">' + esc(s.name.trim()[0]||'؟') + '</span><span>' + esc(s.name) + '</span><span class="end">' + esc(groupsLabel(s)) + '</span></div>').join('');
         if(gs.length) html += '<div class="sec-title">مجموعات</div>' + gs.map(g =>
-          '<div class="sheet list-item" data-action="nav.go" data-path="/group/' + g.id + '" style="margin-bottom:8px">' + ICONS.grid + '<span>' + esc(g.name) + '</span><span class="end">' + studentsOf(g.id).length + ' طالب</span></div>').join('');
+          '<div class="list-row" data-action="nav.go" data-path="/group/' + g.id + '" style="margin-bottom:8px">' + ICONS.grid + '<span>' + esc(g.name) + '</span><span class="end">' + studentsOf(g.id).length + ' طالب</span></div>').join('');
         res.innerHTML = html || '<p class="muted" style="text-align:center">مفيش نتائج</p>';
       };
       inp.addEventListener('input', paint);
@@ -93,7 +93,7 @@ function globalSearchSheet(){
   );
 }
 
-action('nav.go', el => { closeSheet(); go(el.dataset.path); });
+action('nav.go', el => { closeSheet(); go(el.dataset.path || '/home'); });
 action('nav.back', () => history.back());
 action('nav.search', () => globalSearchSheet());
 action('sheet.close', () => closeSheet());
