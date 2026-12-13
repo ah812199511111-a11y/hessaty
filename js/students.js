@@ -15,7 +15,7 @@ SCREENS.students = {
     html += '<div class="card tight"><div class="row"><span class="muted">عدد الطلاب</span><b style="font-size:20px">' + activeStudents().length + '</b></div></div>';
     html += '<div class="row" style="margin-bottom:10px">' +
       '<button class="btn btn-gold" data-action="student.add">' + ICONS.plus + ' طالب جديد</button>' +
-      '<button class="btn btn-icon btn-soft" data-action="student.add">' + ICONS.search + '</button></div>';
+      '<button class="btn btn-icon btn-soft" data-action="nav.search" aria-label="بحث">' + ICONS.search + '</button></div>';
     html += '<div class="card">' + statsGrid([
       [day.present, 'حاضر اليوم', 'acc'],
       [day.absent, 'غائب اليوم', 'blue'],
@@ -217,7 +217,7 @@ action('student.call', el => {
 action('student.level', el => {
   const st = getStudent(el.dataset.id);
   openSheet('<h3>المستوى</h3>' + LEVELS.map(l =>
-    '<div class="sheet list-item" data-lvl="' + esc(l) + '">' + esc(l) + (st.level === l ? '<span class="end">✓</span>' : '') + '</div>').join(''),
+    '<div class="list-row" data-lvl="' + esc(l) + '">' + esc(l) + (st.level === l ? '<span class="end">✓</span>' : '') + '</div>').join(''),
     { onMount(sheet){
       sheet.querySelectorAll('[data-lvl]').forEach(b => b.onclick = () => {
         st.level = b.dataset.lvl; saveState(); closeSheet(); rerender();
@@ -257,7 +257,7 @@ action('student.transfer', el => {
   const st = getStudent(el.dataset.id);
   openSheet('<h3>نقل ' + esc(st.name) + '</h3><p class="muted" style="text-align:center;margin-top:-8px">اختار المجموعة الجديدة — السجل القديم بيفضل زي ما هو.</p>' +
     S.groups.filter(g => !g.archived).map(g =>
-      '<div class="sheet list-item" data-gid="' + g.id + '">' + ICONS.grid + '<span>' + esc(g.name) + '</span><span class="end">' + studentsOf(g.id).length + ' طالب</span></div>').join(''),
+      '<div class="list-row" data-gid="' + g.id + '">' + ICONS.grid + '<span>' + esc(g.name) + '</span><span class="end">' + studentsOf(g.id).length + ' طالب</span></div>').join(''),
     { onMount(sheet){
       sheet.querySelectorAll('[data-gid]').forEach(b => b.onclick = () => {
         const gid = b.dataset.gid;
@@ -276,7 +276,7 @@ action('student.wa', el => {
     { k:'ok', label:'اطمئنان', text:'السلام عليكم ' + (st.guardianName || '') + '،\nبنطمن على ' + st.name + ' — مستواه وحضوره بيتابعوا معانا. شكرًا.' }
   ];
   openSheet('<h3>رسالة واتساب لولي أمر ' + esc(st.name) + '</h3>' +
-    opts.map(o => '<div class="sheet list-item" data-msg="' + o.k + '">' + ICONS.whatsapp + '<span>' + o.label + '</span></div>').join('') +
+    opts.map(o => '<div class="list-row" data-msg="' + o.k + '">' + ICONS.whatsapp + '<span>' + o.label + '</span></div>').join('') +
     '<p class="small-note" style="text-align:center">الرسالة بتفتح في واتساب والإرسال بإيدك.</p>',
     { onMount(sheet){
       sheet.querySelectorAll('[data-msg]').forEach(b => b.onclick = () => {
