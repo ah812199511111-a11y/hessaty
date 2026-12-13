@@ -32,10 +32,10 @@ function rerender(){ renderScreen(); }
 function brandWordSVG(px){
   const w = Math.round(px * 3.4), h = Math.round(px * 1.9);
   return '<svg class="brand-word" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="' + esc(BRAND.name) + '">' +
-    '<text x="' + (w / 2) + '" y="' + Math.round(h * 0.68) + '" text-anchor="middle" font-family="Noto Kufi Arabic, Cairo, sans-serif" font-weight="700" font-size="' + px + '" fill="currentColor">' + esc(BRAND.name) + '</text></svg>';
+    '<text x="' + (w / 2) + '" y="' + Math.round(h * 0.68) + '" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="700" font-size="' + px + '" fill="currentColor">' + esc(BRAND.name) + '</text></svg>';
 }
 function brandLockup(){
-  return '<div class="brand">' + brandWordSVG(21) + '<div class="b2">' + esc(BRAND.mark) + '</div></div>';
+  return '<div class="brand">' + brandWordSVG(23) + '<div class="b2">' + esc(BRAND.mark) + '</div></div>';
 }
 
 function tabbarHTML(active){
