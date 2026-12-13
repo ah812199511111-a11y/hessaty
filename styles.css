@@ -3,6 +3,7 @@
 @font-face{font-family:'Cairo';src:url('fonts/cairo-latin.woff2') format('woff2');font-weight:200 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 @font-face{font-family:'Cairo';src:url('fonts/cairo-latin-ext.woff2') format('woff2');font-weight:200 1000;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
 
+@font-face{font-family:'Noto Kufi Arabic';src:url('fonts/kufi-arabic.woff2') format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC;}
 :root{
   --bg:#FAF6EC; --bg-soft:#F2EBDD; --card:#FFFFFF; --card-2:#FBF8F2;
   --ink:#1D1B17; --ink-2:#434034; --mut:#8B8677; --line:#EFE8D9;
@@ -301,7 +302,7 @@ html[data-dark="1"] .toast{background:#3A3428}
 .gate{width:100%;max-width:420px;margin:0 auto;text-align:center}
 .gate-logo img{width:88px;height:88px;border-radius:22px;box-shadow:var(--shadow-2);display:inline-block}
 .gate-brand{display:flex;flex-direction:column;align-items:center;margin-top:18px;overflow:visible}
-.brand-word{display:block;overflow:visible;color:var(--ink)}
+.brand-word{display:block;overflow:visible;color:var(--ink);font-family:'Noto Kufi Arabic',Cairo,sans-serif}
 .gate-brand .brand-word{width:auto;height:auto;max-width:78%}
 .gate-brand .bmark{display:block;font-size:10px;line-height:1.4;letter-spacing:12px;text-indent:12px;color:var(--acc);font-weight:700;margin-top:10px}
 .gate-sub{color:var(--mut);font-size:13px;margin:8px 0 18px}
