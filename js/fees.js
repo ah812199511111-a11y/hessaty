@@ -24,7 +24,7 @@ SCREENS.fees = {
       '</select></div>';
     html += '<div class="grid2">' +
       '<div class="card" style="margin-bottom:0"><div class="muted">سدد</div><b style="color:var(--green);font-size:24px">' + paidN + '</b></div>' +
-      '<div class="card" style="margin-bottom:0"><div class="muted">لم يسدد</div><b style="color:var(--red);font-size:24px">' + unpaidN + '</b></div>' +
+      '<div class="card" style="margin-bottom:0"><div class="muted">لسه ما دفعش</div><b style="color:var(--red);font-size:24px">' + unpaidN + '</b></div>' +
       '<div class="card" style="margin-bottom:0"><div class="muted">المفروض يتلم</div><b style="font-size:19px">' + money(due) + '</b></div>' +
       '<div class="card" style="margin-bottom:0"><div class="muted">اللي اتلم</div><b style="color:var(--green);font-size:19px">' + money(paid) + '</b></div>' +
       '</div>';
@@ -37,15 +37,15 @@ SCREENS.fees = {
         '<div class="item-top">' +
           '<span class="avatar ' + (r.rem > 0 ? 'pink' : 'green') + '">' + esc(st.name.trim()[0] || '؟') + '</span>' +
           '<div class="who"><div class="nm">' + esc(st.name) + '</div>' +
-            '<div class="sub">' + groupsLabel(st) + ' • ' + (r.due ? plainMoney(r.due) : 'مفيش مستحق') + (r.extras ? ' (منها ' + plainMoney(r.extras) + ' إضافي)' : '') + '</div></div>' +
-          (r.rem > 0 ? badge('متبقي ' + fmtNum(r.rem), 'red') : (r.due ? badge('مسدد', 'green') : badge('—'))) +
+            '<div class="sub">' + groupsLabel(st) + ' • ' + (r.due ? plainMoney(r.due) : 'مفيش مطلوب') + (r.extras ? ' (منها ' + plainMoney(r.extras) + ' إضافي)' : '') + '</div></div>' +
+          (r.rem > 0 ? badge('فاضل ' + fmtNum(r.rem), 'red') : (r.due ? badge('مسدد', 'green') : badge('—'))) +
         '</div>' +
         progressBar(r.paid, r.extras, r.due) +
         '<div class="fee-line"><span>المطلوب <b>' + fmtNum(r.due) + '</b></span><span>اللي اتدفع <b style="color:var(--green)">' + fmtNum(r.paid) + '</b></span><span>الفاضل <b style="color:var(--red)">' + fmtNum(r.rem) + '</b></span></div>' +
         (l.arrears > 0 && l.arrears > r.rem ? '<div class="fee-line"><span class="chip red">متأخرات كلها ' + plainMoney(l.arrears) + '</span></div>' : '') +
         '<div class="item-actions">' +
           '<button class="btn btn-sm btn-green" data-action="fees.pay" data-id="' + st.id + '">استلم دفعة</button>' +
-          (r.rem > 0 ? '<button class="btn btn-sm btn-soft" data-action="fees.full" data-id="' + st.id + '">سدد الكل</button>' : '<button class="btn btn-sm btn-soft" data-action="fees.unpay" data-id="' + st.id + '">لم يسدد</button>') +
+          (r.rem > 0 ? '<button class="btn btn-sm btn-soft" data-action="fees.full" data-id="' + st.id + '">دفع الكل</button>' : '<button class="btn btn-sm btn-soft" data-action="fees.unpay" data-id="' + st.id + '">لسه ما دفعش</button>') +
           '<button class="btn btn-sm btn-outline" data-action="fees.extra" data-id="' + st.id + '">+ إضافي</button>' +
           '<button class="btn btn-sm btn-soft" data-action="fees.history" data-id="' + st.id + '">' + ICONS.receipt + ' كشف</button>' +
         '</div></div>';
@@ -80,7 +80,7 @@ action('fees.full', el => {
   const l = studentLedger(st);
   const amount = Math.max(0, l.arrears);
   if(!amount){ toast('مفيش متبقي'); return; }
-  confirmSheet('سدد الكل؟', 'هتتسجل دفعة ' + plainMoney(amount) + ' لـ ' + st.name + '.', 'استلم', () => {
+  confirmSheet('دفع الكل؟', 'هتتسجل دفعة ' + plainMoney(amount) + ' لـ ' + st.name + '.', 'استلم', () => {
     const p = addPayment(st, amount, 'سداد كامل', todayKey());
     go('/receipt/' + p.id);
   });
@@ -90,7 +90,7 @@ action('fees.unpay', el => {
   const mk = feeMonth || thisMonth();
   const pays = S.payments.filter(p => p.studentId === st.id && p.date.slice(0,7) === mk);
   if(!pays.length){ toast('مفيش دفعات مسجلة الشهر ده'); return; }
-  confirmSheet('ترجّع الحالة لـ «لم يسدد»؟', 'هتتشال ' + pays.length + ' دفعة مسجلة في ' + monthLabel(mk) + ' بقيمة ' + plainMoney(pays.reduce((a,p) => a + Number(p.amount), 0)) + '.', 'مسح الدفعات', () => {
+  confirmSheet('ترجّع الحالة لـ «لسه ما دفعش»؟', 'هتتشال ' + pays.length + ' دفعة مسجلة في ' + monthLabel(mk) + ' بقيمة ' + plainMoney(pays.reduce((a,p) => a + Number(p.amount), 0)) + '.', 'مسح الدفعات', () => {
     S.payments = S.payments.filter(p => !pays.includes(p));
     saveState(); rerender(); toast('اتشالت');
   }, true);
@@ -144,7 +144,7 @@ SCREENS.receipt = {
       '<div class="card"><div class="card-head"><span class="t">كشف حساب ' + esc(st ? st.name : '') + '</span></div>' +
         (st ? studentLedger(st).rows.slice(-6).reverse().map(r =>
           '<div class="kv"><span class="k">' + monthLabel(r.mk) + '</span><span class="v">' +
-          (r.rem > 0 ? '<span style="color:var(--red)">متبقي ' + fmtNum(r.rem) + '</span>' : '<span style="color:var(--green)">مسدد</span>') +
+          (r.rem > 0 ? '<span style="color:var(--red)">فاضل ' + fmtNum(r.rem) + '</span>' : '<span style="color:var(--green)">مسدد</span>') +
           '</span></div>').join('') : '') +
       '</div>';
   }
