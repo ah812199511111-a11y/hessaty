@@ -5,7 +5,7 @@ SCREENS.setup = {
   render(){
     return '<div class="gate">' +
       '<div class="gate-logo"><img src="icons/icon-192.png" alt="' + esc(BRAND.name) + '"></div>' +
-      '<div class="gate-brand">' + brandWordSVG(34) + '<span class="bmark">' + esc(BRAND.mark) + '</span></div>' +
+      '<div class="gate-brand">' + brandWordSVG(46) + '<span class="bmark">' + esc(BRAND.mark) + '</span></div>' +
       '<p class="gate-sub">خطوتين وتكون جاهز</p>' +
       '<div class="card">' +
         '<div class="field"><label>اسم المدرس (هيظهر في التقارير والإيصالات)</label>' +
@@ -62,7 +62,7 @@ SCREENS.lock = {
   render(){
     return '<div class="gate">' +
       '<div class="gate-logo"><img src="icons/icon-192.png" alt="' + esc(BRAND.name) + '"></div>' +
-      '<div class="gate-brand">' + brandWordSVG(34) + '<span class="bmark">' + esc(BRAND.mark) + '</span></div>' +
+      '<div class="gate-brand">' + brandWordSVG(46) + '<span class="bmark">' + esc(BRAND.mark) + '</span></div>' +
       '<p class="gate-sub">' + (S.settings.teacherName ? esc(S.settings.teacherName) : '') + '</p>' +
       '<div class="card">' +
         '<div class="field" style="margin-bottom:12px"><label>الباسوورد</label>' +
