@@ -40,7 +40,7 @@ SCREENS.home = {
       '<div class="hero-top">اللي اتلم • ' + monthLabel(mk) + '</div>' +
       '<div class="hero-amount"><span class="cur">' + cur() + '</span><bdi class="num">' + fmtNum(collected) + '</bdi></div>' +
       '<div class="hero-bottom">' +
-        '<span class="hero-pill">سدد ' + fmtNum(paidCount) + ' من ' + fmtNum(totalStudents) + '</span>' +
+        '<span class="hero-pill">دفع ' + fmtNum(paidCount) + ' من ' + fmtNum(totalStudents) + '</span>' +
         '<span class="hero-rem">الفاضل <b>' + plainMoney(remaining) + '</b></span>' +
       '</div></div>';
 
@@ -85,7 +85,7 @@ SCREENS.home = {
       [day.present, 'حاضر اليوم', 'acc'],
       [day.absent, 'غائب اليوم', 'blue'],
       [paidCount, 'سدد', 'green'],
-      [unpaidCount, 'لم يسدد', 'red']
+      [unpaidCount, 'لسه ما دفعش', 'red']
     ]) + '</div>';
 
     /* رسوم + نسبة الحضور */
@@ -161,7 +161,7 @@ action('home.closeDay', () => {
   const d = dayStats(dk);
   confirmSheet('تقفيل خزنة اليوم', 'متحصّل ' + plainMoney(d.collected) + ' • مصاريف ' + plainMoney(d.spent) + ' • الصافي ' + plainMoney(d.net), 'اقفل اليوم', () => {
     S.closed[dk] = { collected: d.collected, spent: d.spent, net: d.net, payments: d.payments.length, at: new Date().toISOString() };
-    saveState(); rerender(); toast('تم تقفيل اليوم');
+    saveState(); rerender(); toast('اتقفل اليوم');
   });
 });
 action('home.reopenDay', () => {
@@ -172,7 +172,7 @@ action('home.reopenDay', () => {
 });
 action('home.snooze', el => {
   S.followups[el.dataset.id] = todayKey();
-  saveState(); rerender(); toast('تم — هيفضل مختفي النهارده');
+  saveState(); rerender(); toast('اتعمل — هيفضل مختفي النهارده');
 });
 action('home.remind', el => {
   const st = getStudent(el.dataset.id);
