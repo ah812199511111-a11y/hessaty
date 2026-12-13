@@ -15,7 +15,9 @@ function topbarHTML(route, scr){
 }
 
 function renderGate(name){
-  document.getElementById('topbar').innerHTML = '';
+  const tp = document.getElementById('topbar');
+  tp.innerHTML = '';
+  tp.style.display = 'none';
   const tb = document.getElementById('tabbar');
   tb.innerHTML = '';
   tb.style.display = 'none';
@@ -32,6 +34,7 @@ function renderScreen(){
   const route = parseHash();
   const scr = SCREENS[route.name] || SCREENS.home;
   const top = document.getElementById('topbar');
+  top.style.display = '';
   top.innerHTML = topbarHTML(route, scr);
   const main = document.getElementById('screen');
   main.className = 'screen';
