@@ -46,7 +46,7 @@ SCREENS.groups = {
           statCircle(present, 'حاضر اليوم', 'green') + statCircle(absent, 'غائب اليوم', 'blue') +
           statCircle(paidN, 'سدد', 'green') + statCircle(unpaidN, 'لم يسدد', 'red') +
         '</div>' +
-        '<div class="row" style="margin-top:8px"><span class="muted">المحصل هذا الشهر</span><b style="color:var(--green)">' + money(collected) + '</b></div>' +
+        '<div class="row" style="margin-top:8px"><span class="muted">اللي اتلم الشهر ده</span><b style="color:var(--green)">' + money(collected) + '</b></div>' +
         '</div>';
     });
     return html;
@@ -70,12 +70,12 @@ SCREENS.group = {
       '<div class="hr"></div>' +
       '<div class="kv"><span class="k">نظام المحاسبة</span><span class="v">' + (g.mode === 'session' ? 'بالحصة' : 'شهري') + '</span></div>' +
       '<div class="kv"><span class="k">' + (g.mode === 'session' ? 'سعر الحصة' : 'الاشتراك الشهري') + '</span><span class="v">' + plainMoney(g.mode === 'session' ? (g.sessionPrice || 0) : (g.fee || 0)) + '</span></div>' +
-      '<div class="kv"><span class="k">عدد الطلاب</span><span class="v">' + sts.length + '</span></div>' +
-      '<div class="kv"><span class="k">المحصل هذا الشهر</span><span class="v" style="color:var(--green)">' + plainMoney(collected) + '</span></div>' +
+      '<div class="kv"><span class="k">عدد الطلبة</span><span class="v">' + sts.length + '</span></div>' +
+      '<div class="kv"><span class="k">اللي اتلم الشهر ده</span><span class="v" style="color:var(--green)">' + plainMoney(collected) + '</span></div>' +
       '<div class="item-actions">' +
-        '<button class="btn btn-sm btn-outline" data-action="group.edit" data-id="' + g.id + '">' + ICONS.edit + ' تعديل</button>' +
+        '<button class="btn btn-sm btn-outline" data-action="group.edit" data-id="' + g.id + '">' + ICONS.edit + ' عدّل</button>' +
         '<button class="btn btn-sm btn-soft" data-action="group.archive" data-id="' + g.id + '">' + ICONS.archive + ' أرشفة</button>' +
-        '<button class="btn btn-sm btn-red" data-action="group.del" data-id="' + g.id + '">' + ICONS.trash + ' حذف</button>' +
+        '<button class="btn btn-sm btn-red" data-action="group.del" data-id="' + g.id + '">' + ICONS.trash + ' امسح</button>' +
       '</div></div>';
 
     html += '<div class="sec-title">طلاب المجموعة <span class="chip">' + sts.length + '</span></div>';
@@ -100,7 +100,7 @@ function openGroupForm(g){
   const x = g || { name:'', days:[], time:'5:00 م', mode:'monthly', fee:400, sessionPrice:60, stage:'ابتدائي' };
   const dayChips = AR_DAYS.map(d => '<button type="button" class="chipbtn ' + ((x.days || []).includes(d) ? 'on' : '') + '" data-day="' + d + '">' + d + '</button>').join('');
   openSheet(
-    '<h3>' + (isNew ? 'مجموعة جديدة' : 'تعديل المجموعة') + '</h3>' +
+    '<h3>' + (isNew ? 'مجموعة جديدة' : 'عدّل المجموعة') + '</h3>' +
     '<div class="field"><label>اسم المجموعة *</label><input class="input" data-f="name" value="' + esc(x.name) + '" placeholder="مثال: مجموعة السبت"></div>' +
     '<div class="field"><label>أيام الحصص</label><div class="row wrap" style="gap:6px">' + dayChips + '</div></div>' +
     '<div class="grid2"><div class="field"><label>الميعاد</label><input class="input" data-f="time" value="' + esc(x.time) + '" placeholder="5:00 م"></div>' +
@@ -111,8 +111,8 @@ function openGroupForm(g){
       '<button data-m="session" class="' + (x.mode === 'session' ? 'on' : '') + '">بالحصة</button></div></div>' +
     '<div class="grid2"><div class="field"><label>الاشتراك الشهري (' + cur() + ')</label><input class="input num" type="number" inputmode="decimal" data-f="fee" value="' + (x.fee || 0) + '"></div>' +
     '<div class="field"><label>سعر الحصة (' + cur() + ')</label><input class="input num" type="number" inputmode="decimal" data-f="sessionPrice" value="' + (x.sessionPrice || 0) + '"></div></div>' +
-    '<p class="small-note">في النظام الشهري المستحق ثابت كل شهر (مع تناسب لو الطالب بدأ في نص الشهر). في نظام الحصة المستحق بيتحسب من عدد الحضور.</p>' +
-    '<button class="btn btn-block btn-gold" data-save>حفظ</button>' +
+    '<p class="small-note">في نظام الشهري المطلوب ثابت كل شهر (مع تناسب لو الطالب بدأ في نص الشهر). في نظام الحصة المطلوب بيتحسب من عدد الحضور.</p>' +
+    '<button class="btn btn-block btn-gold" data-save>احفظ</button>' +
     '<div class="spacer"></div><button class="btn btn-block btn-soft" data-action="sheet.close">إلغاء</button>',
     { onMount(sheet){
       let mode = x.mode || 'monthly';
@@ -136,7 +136,7 @@ function openGroupForm(g){
         };
         if(isNew){ S.groups.push(Object.assign({ id: uid('g'), archived: false }, data)); }
         else { Object.assign(g, data); }
-        saveState(); closeSheet(); go('/groups'); toast('تم الحفظ');
+        saveState(); closeSheet(); go('/groups'); toast('اتحفظ');
       };
     }}
   );
@@ -146,13 +146,13 @@ action('group.add', () => openGroupForm(null));
 action('group.edit', el => openGroupForm(getGroup(el.dataset.id)));
 action('group.archive', el => {
   const g = getGroup(el.dataset.id);
-  confirmSheet('أرشفة ' + g.name + '؟', 'هتختفي من القوايم، والطلاب هيفضلوا في سجلاتهم.', 'أرشفة', () => {
+  confirmSheet('أرشفة ' + g.name + '؟', 'هتختفي من القوايم، والطلبة هيفضلوا في سجلاتهم.', 'أرشفة', () => {
     g.archived = true; saveState(); go('/groups');
   });
 });
 action('group.del', el => {
   const g = getGroup(el.dataset.id);
-  confirmSheet('حذف ' + g.name + '؟', 'الطلاب هيفضلوا موجودين بس من غير مجموعة.', 'حذف', () => {
+  confirmSheet('امسح ' + g.name + '؟', 'الطلبة هيفضلوا موجودين بس من غير مجموعة.', 'امسح', () => {
     S.groups = S.groups.filter(x => x.id !== g.id);
     S.students.forEach(s => { s.groupIds = (s.groupIds || []).filter(id => id !== g.id); });
     saveState(); go('/groups');
@@ -166,7 +166,7 @@ action('group.remove', el => {
 action('group.addStudent', el => {
   const gid = el.dataset.id;
   const avail = activeStudents().filter(s => !(s.groupIds || []).includes(gid));
-  if(!avail.length){ toast('كل الطلاب موجودين في المجموعة'); return; }
+  if(!avail.length){ toast('كل الطلبة موجودين في المجموعة'); return; }
   openSheet('<h3>ضيف طالب لـ ' + esc(groupName(gid)) + '</h3>' +
     avail.map(s => '<div class="list-row" data-sid="' + s.id + '"><span class="avatar">' + esc(s.name.trim()[0] || '؟') + '</span><span>' + esc(s.name) + '</span></div>').join(''),
     { onMount(sheet){
