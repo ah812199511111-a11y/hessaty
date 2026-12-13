@@ -1,4 +1,4 @@
-/* ===== الحسابات: المستحقات، الخزنة، الإحصائيات ===== */
+/* ===== الحسابات: المطلوبات، الخزنة، الإحصائيات ===== */
 function getGroup(id){ return S.groups.find(g => g.id === id) || null; }
 function groupName(id){ const g = getGroup(id); return g ? g.name : 'بدون مجموعة'; }
 function allStudents(){ return S.students.slice(); }
@@ -59,7 +59,7 @@ function paidInMonth(sid, mk){
   return S.payments.filter(p => p.studentId === sid && p.date.slice(0,7) === mk).reduce((a,p) => a + Number(p.amount||0), 0);
 }
 
-/* المستحق لطالب في شهر معيّن */
+/* المطلوب لطالب في شهر معيّن */
 function studentDueInMonth(st, mk){
   const [y, m] = mk.split('-').map(Number);
   const dim = daysInMonth(y, m-1);
@@ -88,7 +88,7 @@ function studentDueInMonth(st, mk){
   return { base, discount, extras, due, prorated };
 }
 
-/* كشف حساب الطالب: كل شهر من بداية الاشتراك، والمدفوع يتوزّع من الأقدم */
+/* كشف حساب الطالب: كل شهر من بداية الاشتراك، واللي اتدفع يتوزّع من الأقدم */
 function studentLedger(st){
   const startMk = monthKeyOf(st.startDate || todayKey());
   const cur = thisMonth();
@@ -107,7 +107,7 @@ function studentLedger(st){
   return { rows, totalDue, totalPaid, arrears, credit: pool, overdueMonths, current: rows[rows.length-1] || { due:0, paid:0, rem:0 } };
 }
 
-/* إحصائيات الشهر */
+/* أرقام الشهر */
 function monthStats(mk){
   let present = 0, absent = 0, stars = 0, rated = 0;
   Object.keys(S.attendance).forEach(dk => {
