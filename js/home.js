@@ -24,6 +24,17 @@ SCREENS.home = {
 
     let html = '';
 
+    if(!activeStudents().length && !S.groups.length){
+      html += '<div class="card" style="text-align:center;padding:20px 16px">' +
+        '<div style="font-size:30px;line-height:1">✦</div>' +
+        '<div style="font-weight:800;font-size:16px;margin-top:6px">أهلاً ' + esc((S.settings.teacherName || '').replace('أ. ', '') || 'بيك') + '</div>' +
+        '<p class="small-note" style="margin:6px 0 14px">ابدأ بمجموعة (أيامها وميعادها)، وبعدها ضيف الطلاب عليها.</p>' +
+        '<div class="item-actions" style="margin-top:0">' +
+          '<button class="btn btn-gold" data-action="group.add">' + ICONS.plus + ' مجموعة جديدة</button>' +
+          '<button class="btn btn-outline" data-action="student.add">' + ICONS.plus + ' طالب جديد</button>' +
+        '</div></div>';
+    }
+
     /* hero */
     html += '<div class="hero">' +
       '<div class="hero-top">المحصل • ' + monthLabel(mk) + '</div>' +
