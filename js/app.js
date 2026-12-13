@@ -16,7 +16,9 @@ function topbarHTML(route, scr){
 
 function renderGate(name){
   document.getElementById('topbar').innerHTML = '';
-  document.getElementById('tabbar').innerHTML = '';
+  const tb = document.getElementById('tabbar');
+  tb.innerHTML = '';
+  tb.style.display = 'none';
   const main = document.getElementById('screen');
   main.className = 'screen gate-screen';
   main.innerHTML = SCREENS[name].render();
@@ -39,7 +41,9 @@ function renderScreen(){
     console.error(err);
     main.innerHTML = '<div class="empty"><div class="big">⚠️</div><p>حصل خطأ في الشاشة</p><p class="small-note">' + esc(err.message) + '</p><button class="btn btn-gold" data-action="nav.go" data-path="/home">الرئيسية</button></div>';
   }
-  document.getElementById('tabbar').innerHTML = tabbarHTML(route.name);
+  const tbar = document.getElementById('tabbar');
+  tbar.style.display = '';
+  tbar.innerHTML = tabbarHTML(route.name);
   if(scr.after) scr.after(route.param);
   window.scrollTo({ top: 0, behavior: 'auto' });
 }
