@@ -55,11 +55,11 @@ bdi{unicode-bidi:isolate}
 .topbar .brand .b1{font-size:19px;font-weight:800}
 .topbar .brand .b2{font-size:9px;font-weight:800;letter-spacing:2.5px;color:var(--acc);margin-top:2px}
 .icon-btn{
-  position:absolute;inset-inline-end:12px;top:9px;width:40px;height:40px;border-radius:50%;
+  position:absolute;inset-inline-end:10px;top:7px;width:44px;height:44px;border-radius:50%;
   background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--acc);
   box-shadow:var(--shadow)
 }
-.icon-btn.start{inset-inline-end:auto;inset-inline-start:12px}
+.icon-btn.start{inset-inline-end:auto;inset-inline-start:10px}
 .icon-btn svg{width:19px;height:19px}
 .icon-btn:active{transform:scale(.94)}
 
