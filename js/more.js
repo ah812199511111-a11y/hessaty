@@ -110,7 +110,7 @@ SCREENS.settings = {
           const obj = JSON.parse(String(reader.result));
           if(!obj || obj.v !== 1 || !Array.isArray(obj.students)) throw new Error('ملف مش صالح');
           confirmSheet('استرجاع النسخة؟', 'البيانات الحالية هتتبدل بالنسخة اللي في الملف.', 'استرجاع', () => {
-            S = obj; saveState(); applyTheme(); go('/home'); toast('تم الاسترجاع');
+            S = obj; saveState(); applyTheme(); go('/home'); toast('رجعت النسخة');
           });
         }catch(e){ toast('الملف مش صالح'); }
       };
@@ -125,7 +125,7 @@ action('set.theme', el => { S.settings.theme = el.dataset.v; saveState(); applyT
 action('set.dark', () => { S.settings.dark = !S.settings.dark; saveState(); applyTheme(); rerender(); });
 action('set.fees', () => {
   document.querySelectorAll('[data-stage]').forEach(inp => { S.settings.stageFees[inp.dataset.stage] = Number(inp.value || 0); });
-  saveState(); toast('تم احفظ الرسوم');
+  saveState(); toast('اتحفظت الرسوم');
 });
 action('set.backup', () => {
   const blob = new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' });
