@@ -145,6 +145,8 @@ html[data-dark="1"] .chip.pink{background:#33202A}
 .chipbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 12px;font-size:12.5px;font-weight:700;color:var(--ink-2)}
 .chipbtn.on{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
 .chipbtn b{font-weight:800}
+.chipbtn svg{width:14px;height:14px}
+.btn-icon svg{width:18px;height:18px}
 
 /* avatar */
 .avatar{
